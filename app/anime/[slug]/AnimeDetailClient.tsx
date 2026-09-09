@@ -122,10 +122,10 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
 
   return (
     <div className="min-h-screen pb-20 animate-fade-in font-sans">
-      {/* ── Banner ────────────────────────────────── */}
-      <div className="relative h-[350px] overflow-hidden">
-        {data.poster && <Image src={data.poster} alt="" fill sizes="100vw" className="object-cover scale-110 blur-xl opacity-30" priority />}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d17]/20 via-[#0b0d17]/80 to-[#0b0d17]" />
+      {/* ── Banner (solid surface band) ───────────── */}
+      <div className="relative h-[300px] overflow-hidden bg-[var(--bg-surface)]">
+        {data.poster && <Image src={data.poster} alt="" fill sizes="100vw" className="object-cover opacity-25" priority />}
+        <div className="absolute inset-0 bg-[rgba(16,18,23,0.55)]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-64 relative z-10">
@@ -198,9 +198,9 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                  <div className="relative group/batch">
                     <button
                       className={`px-8 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest transition-all border flex items-center gap-3 active:scale-95 ${
-                        showBatch ? 'bg-white text-black border-white shadow-xl' : 'bg-transparent border-[var(--secondary)]/30 hover:bg-[var(--secondary)]/10'
+                        showBatch ? 'bg-white text-black border-white shadow-xl' : 'bg-transparent border-[var(--primary)]/40 hover:bg-[var(--primary-soft)]'
                       }`}
-                      style={!showBatch ? {color: "var(--secondary)"} : {}}
+                      style={!showBatch ? {color: "var(--primary)"} : {}}
                       onClick={() => data.batchList.length === 1 ? fetchBatchInfo(data.batchList[0].batchId) : null}
                     >
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -238,10 +238,10 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                   <button onClick={() => setShowBatch(false)} className="text-[10px] font-black uppercase text-gray-500 hover:text-white tracking-widest">Tutup</button>
                 </div>
                 
-                <div className="glass rounded-[2rem] overflow-hidden shadow-2xl" style={{borderColor: "rgba(124,58,237,0.2)"}}>
+                <div className="glass rounded-[2rem] overflow-hidden shadow-2xl" style={{borderColor: "var(--border)"}}>
                   {loadingBatch ? (
                     <div className="p-16 flex flex-col items-center justify-center gap-6">
-                      <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin" style={{borderColor: "rgba(124,58,237,0.3)", borderTopColor: "transparent", boxShadow: "0 0 12px var(--secondary-glow)"}} />
+                      <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin" style={{borderColor: "var(--primary-soft)", borderTopColor: "var(--primary)"}} />
                       <p className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-400 animate-pulse">Menyiapkan link batch...</p>
                     </div>
                   ) : batchData ? (
@@ -249,7 +249,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                       {batchData.downloadUrl.formats.map((format, fIdx) => (
                         <div key={fIdx} className="p-8 space-y-8">
                            <h3 className="text-sm font-black text-white flex items-center gap-3 uppercase tracking-widest">
-                             <span className="w-1.5 h-4 bg-[#6c5ce7] rounded-full" />
+                             <span className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
                              {format.title}
                            </h3>
                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6">
@@ -260,8 +260,8 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                                         <span className="text-lg font-black" style={{color: "var(--secondary)"}}>{q.title}</span>
                                         <span className="text-[10px] text-gray-500 font-black uppercase tracking-widest mt-0.5">{q.size}</span>
                                      </div>
-                                     <div className="w-8 h-8 rounded-xl bg-[#6c5ce7]/10 flex items-center justify-center">
-                                        <svg className="w-4 h-4 text-[#a29bfe]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                     <div className="w-8 h-8 rounded-xl bg-[var(--primary-soft)] flex items-center justify-center">
+                                        <svg className="w-4 h-4 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                      </div>
                                   </div>
                                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -317,8 +317,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                     prefetch={false} 
                     className="group relative glass p-5 rounded-2xl border border-white/[0.04] hover:bg-white/[0.02] transition-all overflow-hidden flex flex-col justify-between min-h-[120px] hover-glow"
                   >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#6c5ce7]/5 rounded-full blur-3xl group-hover:bg-[#6c5ce7]/20 transition-colors" />
-                    <div className="absolute left-0 top-0 bottom-0 w-1 opacity-0 group-hover:opacity-100 transition-opacity" style={{background: "linear-gradient(180deg, var(--primary), var(--secondary))"}} />
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     
                     <div className="flex items-start justify-between gap-3 relative z-10 w-full mb-2">
                       <div className="min-w-0 flex-1">
@@ -328,13 +327,13 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                         </p>
                       </div>
                       
-                      <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:text-white transition-all flex-shrink-0" style={{color: "var(--secondary)"}}>
+                      <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-[var(--primary)] group-hover:text-white transition-all flex-shrink-0" style={{color: "var(--primary)"}}>
                         <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                       </div>
                     </div>
 
                     <div className="relative z-10 mt-auto">
-                       <span className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors border inline-block" style={{color: "var(--secondary)", background: "rgba(124,58,237,0.1)", borderColor: "rgba(124,58,237,0.2)"}}>
+                       <span className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-lg transition-colors border inline-block" style={{color: "var(--primary)", background: "var(--primary-soft)", borderColor: "var(--primary)"}}>
                          EPISODE {ep.eps}
                        </span>
                     </div>
@@ -345,7 +344,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                 <button
                   onClick={() => setShowAllEpisodes(!showAllEpisodes)}
                   className="w-full py-4 mt-6 glass rounded-[20px] border border-white/5 text-[10px] font-black hover:bg-white/[0.04] transition-all uppercase tracking-[0.3em] shadow-lg"
-                  style={{color: "var(--secondary)"}}
+                  style={{color: "var(--primary)"}}
                 >
                   {showAllEpisodes ? "Sembunyikan" : `Lihat Semua Episode (${data.episodeList.length})`}
                 </button>
@@ -378,7 +377,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                       >
                         <div className="w-16 h-full rounded-xl overflow-hidden flex-shrink-0 shadow-lg border border-white/10 relative">
                           <Image src={anime.poster} alt={anime.title} fill sizes="4rem" className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[rgba(16,18,23,0.6)] opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
                         <div className="flex-1 py-1 flex flex-col justify-center">
                           <h4 className="text-[13px] font-black text-gray-300 group-hover:text-white line-clamp-2 leading-snug transition-colors">{anime.title}</h4>

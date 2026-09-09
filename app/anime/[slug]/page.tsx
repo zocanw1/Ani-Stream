@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isAnimeNotFoundResponse } from "@/lib/anime-response";
@@ -6,7 +6,7 @@ import AnimeDetailClient, { AnimeDetail } from "./AnimeDetailClient";
 
 // Helper to fetch data on server
 async function getAnimeDetail(slug: string): Promise<AnimeDetail | null> {
-  const res = await fetch(`https://www.sankavollerei.com/anime/samehadaku/anime/${slug}`, {
+  const res = await fetch(`https://www.sankavollerei.web.id/anime/samehadaku/anime/${slug}`, {
     next: { revalidate: 3600 }
   });
   const json = await res.json().catch(() => null) as { data?: AnimeDetail | null } | null;
@@ -25,12 +25,12 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   
   if (!data) {
     return {
-      title: "Anime Tidak Ditemukan — AniStream",
+      title: "Anime Tidak Ditemukan â€” AniStream",
     };
   }
 
   return {
-    title: `Nonton ${data.title} Sub Indo — AniStream`,
+    title: `Nonton ${data.title} Sub Indo â€” AniStream`,
     description: `Streaming dan download ${data.title} subtitle Indonesia. ${data.synopsis && typeof data.synopsis === 'string' ? data.synopsis.slice(0, 160) : data.title + ' lengkap di AniStream'}...`,
     openGraph: {
       title: data.title,

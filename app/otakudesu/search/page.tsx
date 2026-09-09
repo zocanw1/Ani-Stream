@@ -115,10 +115,10 @@ export default async function OtakudesuSearchPage({
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 transition-opacity group-hover:opacity-80" />
+                      <div className="absolute inset-0 bg-[rgba(16,18,23,0.65)] opacity-60 transition-opacity group-hover:opacity-80" />
 
                       {anime.score && anime.score !== "0" && anime.score !== "?" && (
-                        <span className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-lg border border-white/20 px-2 py-1 text-[10px] font-black text-white shadow-xl" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 8px var(--primary-glow)"}}>
+                        <span className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-lg border border-white/20 px-2 py-1 text-[10px] font-black text-white shadow-xl" style={{background: "var(--primary)"}}>
                           <Star size={11} fill="currentColor" aria-hidden="true" />
                           {anime.score}
                         </span>
@@ -157,7 +157,7 @@ export default async function OtakudesuSearchPage({
                 </span>
                 <h2 className="text-2xl font-black uppercase tracking-tight text-white">Tidak Ada Hasil</h2>
                 <p className="mt-3 max-w-sm font-medium text-gray-500">
-                  Anime <strong className="font-bold italic text-[#ff7675]">&quot;{query}&quot;</strong> tidak ditemukan. Coba kata kunci lain atau periksa ejaannya.
+                  Anime <strong className="font-bold italic text-[var(--primary)]">&quot;{query}&quot;</strong> tidak ditemukan. Coba kata kunci lain atau periksa ejaannya.
                 </p>
                 <Link href="/otakudesu" prefetch={false} className="btn-primary mt-10">
                   Kembali ke Beranda

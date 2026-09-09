@@ -30,7 +30,7 @@ export default function ScheduleSection({ data }: { data: OtakudesuDaySchedule[]
     <section className="animate-fade-in-up">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <h2 className="section-title before:bg-[#ff7675]">Jadwal Rilis Otakudesu</h2>
+          <h2 className="section-title before:bg-[var(--primary)]">Jadwal Rilis Otakudesu</h2>
           <p className="text-sm text-gray-500 mt-1">Jadwal update rilis episode harian</p>
         </div>
 
@@ -43,7 +43,7 @@ export default function ScheduleSection({ data }: { data: OtakudesuDaySchedule[]
                 ? "text-white scale-105"
                 : "text-gray-500 hover:text-white"
                 }`}
-              style={activeDay === item.day ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 12px var(--primary-glow)"} : {}}
+              style={activeDay === item.day ? {background: "var(--primary)"} : {}}
             >
               {item.day}
             </button>

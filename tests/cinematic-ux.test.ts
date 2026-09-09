@@ -6,24 +6,25 @@ function read(path: string) {
   return readFileSync(path, "utf8");
 }
 
-test("global shell provides accessible cinematic navigation", () => {
+test("global shell provides accessible top navigation", () => {
   const layout = read("app/layout.tsx");
-  const css = read("app/globals.css");
 
   assert.match(layout, /Lewati ke konten/i);
   assert.match(layout, /MobileDock/);
-  assert.match(css, /:focus-visible/);
-  assert.match(css, /prefers-reduced-motion/);
+  // Komikcast-style mode: single global stylesheet, solid colors only
+  assert.ok(layout.includes('import "./globals.css"'), "layout must load globals.css");
+  assert.doesNotMatch(read("app/globals.css"), /linear-gradient|radial-gradient|conic-gradient/);
 });
 
-test("home implements the selected Cinematic Focus experience", () => {
+test("home implements the komikcast-style two-column experience", () => {
   const home = read("components/pages/HomePageClient.tsx");
 
   assert.match(home, /ContinueWatchingShelf/);
   assert.match(home, /id="jadwal-rilis"/);
   assert.match(home, /Detail Anime/);
   assert.match(home, /aria-pressed/);
-  assert.match(home, /Jeda carousel|Putar carousel/);
+  assert.match(home, /Top Populer/);
+  assert.match(home, /Episode Terbaru/);
 });
 
 test("shared anime cards support keyboard and touch interaction", () => {

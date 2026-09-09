@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -6,34 +6,32 @@ function read(path: string) {
   return readFileSync(path, "utf8");
 }
 
-test("global theme uses the AniStream anime aesthetic palette", () => {
-  const css = read("app/globals.css");
+test("komikcast-style shell loads the global stylesheet", () => {
+  const layout = read("app/layout.tsx");
 
-  assert.match(css, /--primary:\s*#ff2d7b/i);
-  assert.match(css, /--bg-deep:\s*#0a0a12/i);
-  assert.match(css, /background:\s*var\(--bg-deep\)/i);
-  assert.match(css, /--red:\s*var\(--primary\)/i);
-  assert.doesNotMatch(css, /radial-gradient\(rgba\(108,\s*92,\s*231/i);
+  assert.ok(existsSync("app/globals.css"), "app/globals.css must exist");
+  assert.ok(layout.includes('import "./globals.css"'), "layout must load globals.css");
+  assert.doesNotMatch(layout, /linear-gradient|radial-gradient|conic-gradient/);
 });
 
-test("site shell uses cinematic navigation and brand treatment", () => {
+test("site shell uses top navigation and brand treatment", () => {
   const layout = read("app/layout.tsx");
 
   assert.match(layout, /site-header/);
   assert.match(layout, /brand-wordmark/);
   assert.match(layout, /AniStream/);
   assert.match(layout, /MobileDock/);
-  assert.doesNotMatch(layout, /border-b-\[3px\] border-\[#1E1B29\]/);
+  assert.doesNotMatch(layout, /sidebar/);
 });
 
-test("history pages render as Netflix-style continue watching shelves", () => {
+test("history pages render as continue-watching shelves", () => {
   const history = read("app/history/page.tsx");
   const episodes = read("app/history/episodes/page.tsx");
 
   assert.match(history, /Continue Watching/i);
-  assert.match(history, /bg-\[#141414\]/);
+  assert.match(history, /var\(--bg-surface\)/i);
   assert.match(episodes, /Episode Timeline/i);
-  assert.match(episodes, /bg-\[#141414\]/);
+  assert.match(episodes, /var\(--bg-surface\)/i);
 });
 
 test("provider history tabs keep Samehadaku and Otakudesu separate", () => {

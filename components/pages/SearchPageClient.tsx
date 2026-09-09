@@ -37,7 +37,7 @@ function SearchSkeleton() {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6">
       {Array.from({ length: 10 }).map((_, i) => (
-        <div key={i} className="rounded-xl overflow-hidden bg-[#161933]">
+        <div key={i} className="rounded-xl overflow-hidden bg-[var(--bg-surface)]">
           <div className="aspect-[3/4] skeleton relative" />
           <div className="p-3 space-y-2">
             <div className="h-4 w-3/4 skeleton rounded" />
@@ -132,7 +132,7 @@ function SearchContent({
               <div className="poster-card aspect-[3/4]">
                 <Image src={anime.poster} alt={anime.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 {anime.score && anime.score !== "0" && anime.score !== "?" && (
-                  <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-md rounded-md px-1.5 py-0.5 flex items-center gap-1 border border-white/10 z-10" style={{borderColor: "rgba(251,191,36,0.3)"}}>
+                  <div className="absolute top-2 right-2 bg-[var(--bg-elevated)] rounded-md px-1.5 py-0.5 flex items-center gap-1 border border-white/10 z-10" style={{borderColor: "rgba(251,191,36,0.3)"}}>
                     <span className="text-[10px]">⭐</span>
                     <span className="text-[10px] font-bold" style={{color: "var(--gold)"}}>{anime.score}</span>
                   </div>
@@ -142,18 +142,18 @@ function SearchContent({
                     <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-lg border border-white/10 ${
                       anime.status.toLowerCase().includes('ongoing') ? 'bg-green-600/80 text-white' : 'text-white'
                     }`}
-                    style={!anime.status.toLowerCase().includes('ongoing') ? {background: "rgba(124,58,237,0.8)"} : {}}>
+                    style={!anime.status.toLowerCase().includes('ongoing') ? {background: "var(--primary-dim)"} : {}}>
                       {anime.status}
                     </span>
                     {anime.type && (
-                      <span className="text-[8px] font-bold uppercase px-1.2 py-0.2 rounded bg-white/10 backdrop-blur-md text-gray-300 border border-white/5 w-fit">
+                      <span className="text-[8px] font-bold uppercase px-1.2 py-0.2 rounded bg-white/10 text-gray-300 border border-white/5 w-fit">
                         {anime.type}
                       </span>
                     )}
                   </div>
                 )}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 16px var(--primary-glow)"}}>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg" style={{background: "var(--primary)"}}>
                     <svg className="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   </div>
                 </div>
@@ -203,7 +203,7 @@ export default function SearchPageClient({
   return (
     <div className="min-h-screen pt-10 pb-20" style={{background: "var(--bg-deep)"}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Suspense fallback={<div className="flex items-center justify-center py-20"><div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin" style={{borderColor: "rgba(124,58,237,0.3)", borderTopColor: "transparent"}}></div></div>}>
+        <Suspense fallback={<div className="flex items-center justify-center py-20"><div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin" style={{borderColor: "var(--primary-soft)", borderTopColor: "transparent"}}></div></div>}>
           <SearchContent initialQuery={initialQuery} initialResults={initialResults} initialError={initialError} />
         </Suspense>
       </div>

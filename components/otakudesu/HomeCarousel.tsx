@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 type OtakudesuAnime = {
   title: string;
@@ -14,6 +15,7 @@ type OtakudesuAnime = {
 
 export default function HomeCarousel({ data }: { data: OtakudesuAnime[] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const reduce = useReducedMotion();
 
   const cleanSlug = (href: string) => href.replace(/^\/anime\/anime\//, "");
 
@@ -28,36 +30,38 @@ export default function HomeCarousel({ data }: { data: OtakudesuAnime[] }) {
   if (data.length === 0) return null;
 
   return (
-    <section className="relative h-[450px] sm:h-[550px] lg:h-[650px] w-full overflow-hidden mb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto rounded-3xl mt-6">
-      <div className="relative w-full h-full group">
-        {data.map((anime, idx) => (
-          <div
-            key={anime.animeId + idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"}`}
+    <section className="relative w-full overflow-hidden mb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mt-6">
+      <div className="relative w-full h-[420px] sm:h-[500px] lg:h-[560px] rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={data[currentSlide].animeId}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.35 }}
           >
-            <div className="absolute inset-0 scale-110 blur-xl opacity-30 transform-gpu translate-z-0">
-              <Image src={anime.poster} alt="" fill className="object-cover" priority={idx === 0} />
+            <div className="absolute inset-0">
+              <Image src={data[currentSlide].poster} alt="" fill className="object-cover" priority />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-deep)] via-[var(--bg-deep)]/40 to-transparent z-10" />
-            <div className="absolute inset-x-0 bottom-0 top-0 bg-gradient-to-r from-[var(--bg-deep)] via-[var(--bg-deep)]/20 to-transparent z-10" />
-
-            <div className="relative z-20 h-full flex flex-col justify-end p-8 sm:p-12 lg:p-20 pb-16 sm:pb-24 max-w-4xl space-y-6">
-              <div className="flex items-center gap-3 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                <span className="px-3 py-1 rounded-lg bg-[var(--primary)]/10 backdrop-blur-md border border-[var(--primary)]/20 text-[10px] font-black text-[var(--primary)] uppercase tracking-widest">
+            {/* Solid legibility panel — no gradient */}
+            <div className="absolute inset-x-0 bottom-0 bg-[rgba(16,18,23,0.94)] px-6 py-8 sm:px-12 lg:px-16">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="px-3 py-1 rounded-lg bg-[var(--primary)] text-white text-[10px] font-black uppercase tracking-widest">
                   New Update
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-widest">
-                  Episode {anime.episodes}
+                <span className="px-3 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-strong)] text-[10px] font-black text-white uppercase tracking-widest">
+                  Episode {data[currentSlide].episodes}
                 </span>
               </div>
 
-              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.1] animate-fade-in-up text-gradient-anime" style={{ animationDelay: '0.2s' }}>
-                {anime.title}
+              <h2 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1]">
+                {data[currentSlide].title}
               </h2>
 
-              <div className="flex items-center gap-4 pt-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <div className="flex items-center gap-4 pt-6">
                 <Link
-                  href={`/otakudesu/anime/${cleanSlug(anime.href)}`}
+                  href={`/otakudesu/anime/${cleanSlug(data[currentSlide].href)}`}
                   prefetch={false}
                   className="btn-primary px-8 py-4 text-xs font-black uppercase tracking-widest flex items-center gap-3"
                 >
@@ -65,20 +69,17 @@ export default function HomeCarousel({ data }: { data: OtakudesuAnime[] }) {
                 </Link>
               </div>
             </div>
+          </motion.div>
+        </AnimatePresence>
 
-            <div className="absolute right-12 lg:right-24 bottom-16 lg:bottom-24 hidden md:block w-48 lg:w-64 aspect-[3/4] z-20 rounded-2xl overflow-hidden border border-white/10 shadow-2xl animate-fade-in-left" style={{boxShadow: "0 0 30px var(--primary-glow)"}}>
-              <Image src={anime.poster} alt={anime.title} fill className="object-cover" />
-            </div>
-          </div>
-        ))}
-
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+        <div className="absolute bottom-4 right-6 z-30 flex gap-3">
           {data.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrentSlide(i)}
-              className={`h-1.5 transition-all duration-300 rounded-full ${i === currentSlide ? 'w-8' : 'w-4 bg-white/20 hover:bg-white/40'}`}
-              style={i === currentSlide ? {background: "linear-gradient(90deg, var(--primary), var(--secondary))", boxShadow: "0 0 8px var(--primary-glow)"} : {}}
+              aria-label={`Tampilkan slide ${i + 1}`}
+              aria-pressed={i === currentSlide}
+              className={`h-1.5 transition-all duration-300 rounded-full ${i === currentSlide ? 'w-8 bg-[var(--primary)]' : 'w-4 bg-[var(--border-strong)] hover:bg-[var(--text-dim)]'}`}
             />
           ))}
         </div>

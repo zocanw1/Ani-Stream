@@ -1,4 +1,4 @@
-import { ensureDatabase, getSql, hasDatabaseUrl } from "./db";
+﻿import { ensureDatabase, getSql, hasDatabaseUrl } from "./db";
 import { normalizeHistorySource, type HistorySource, type WatchHistoryItem } from "./history";
 import type { PlayerProgress } from "./player-progress";
 
@@ -117,8 +117,8 @@ async function findAnimeByTitle(source: string, animeTitle: string) {
 
   const url =
     normalizeSource(source) === "otakudesu"
-      ? `https://www.sankavollerei.com/anime/search/${encodeURIComponent(title)}`
-      : `https://www.sankavollerei.com/anime/samehadaku/search?q=${encodeURIComponent(title)}`;
+      ? `https://www.sankavollerei.web.id/anime/search/${encodeURIComponent(title)}`
+      : `https://www.sankavollerei.web.id/anime/samehadaku/search?q=${encodeURIComponent(title)}`;
 
   const response = await fetch(url, { next: { revalidate: 86400 } }).catch(() => null);
   if (!response?.ok) return null;

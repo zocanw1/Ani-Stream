@@ -113,16 +113,15 @@ export default function BatchDetailPage() {
       <div className="animate-fade-in-up">
         {/* ── Header Card ─────────────────────────── */}
         <section className="glass rounded-3xl p-8 border border-white/5 mb-10 overflow-hidden relative">
-           <div className="absolute top-0 right-0 w-64 h-64 bg-[#6c5ce7]/5 rounded-full blur-[100px] -z-10" />
-           
+
            <div className="flex flex-col md:flex-row gap-10 items-start">
              <div className="relative aspect-[3/4] w-48 sm:w-56 flex-shrink-0 shadow-2xl rounded-2xl overflow-hidden border border-white/10 group">
                 <Image src={data.poster} alt={data.title} fill sizes="(max-width: 640px) 12rem, 14rem" className="object-cover group-hover:scale-105 transition-transform duration-700" />
              </div>
-             
+
              <div className="flex-1 space-y-6">
                 <div>
-                  <div className="inline-block px-3 py-1 rounded-lg bg-[#6c5ce7]/10 border border-[#6c5ce7]/20 text-[#a29bfe] text-[10px] font-black uppercase tracking-widest mb-4">
+                  <div className="inline-block px-3 py-1 rounded-lg bg-[var(--primary-soft)] border border-[var(--primary)] text-[var(--primary)] text-[10px] font-black uppercase tracking-widest mb-4">
                     Full Pack Download
                   </div>
                   <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">{data.title}</h1>
@@ -146,7 +145,7 @@ export default function BatchDetailPage() {
         <div className="space-y-8">
            <div className="flex items-center gap-4 mb-2">
               <h2 className="section-title">Pilih Format & Kualitas</h2>
-              <div className="h-[2px] flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+              <div className="h-px flex-1 bg-[var(--border)]" />
            </div>
 
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -154,7 +153,7 @@ export default function BatchDetailPage() {
                <div key={fIdx} className="glass rounded-3xl overflow-hidden border border-white/5 flex flex-col">
                   <div className="px-6 py-4 bg-white/[0.04] border-b border-white/[0.06] flex items-center justify-between">
                      <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-3">
-                        <span className="w-1.5 h-6 bg-[#6c5ce7] rounded-full" />
+                        <span className="w-1.5 h-6 bg-[var(--primary)] rounded-full" />
                         Format {format.title}
                      </h3>
                      <span className="text-[10px] text-gray-500 font-bold italic">HIGH REZ</span>
@@ -165,7 +164,7 @@ export default function BatchDetailPage() {
                       <div key={qIdx} className="space-y-3">
                          <div className="flex items-center justify-between px-1">
                             <div className="flex items-center gap-2">
-                               <span className="text-xl font-black text-[#a29bfe]">{item.title}</span>
+                               <span className="text-xl font-black text-[var(--primary)]">{item.title}</span>
                                <span className="px-2 py-0.5 rounded-md bg-white/5 text-[9px] font-bold text-gray-500 border border-white/5">{item.size}</span>
                             </div>
                          </div>
@@ -176,7 +175,7 @@ export default function BatchDetailPage() {
                                 key={sIdx} 
                                 href={server.url} 
                                 target="_blank" 
-                                className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-gray-400 hover:bg-[#6c5ce7] hover:text-white hover:border-[#6c5ce7] hover:shadow-[0_0_15px_rgba(108,92,231,0.3)] text-center transition-all uppercase tracking-tighter truncate"
+                                className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-gray-400 hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] text-center transition-all uppercase tracking-tighter truncate"
                                 title={server.title}
                               >
                                 {server.title}
@@ -191,7 +190,7 @@ export default function BatchDetailPage() {
            </div>
         </div>
 
-        <div className="mt-20 p-8 rounded-3xl border border-white/[0.03] bg-gradient-to-br from-white/[0.02] to-transparent text-center">
+        <div className="mt-20 p-8 rounded-3xl border border-[var(--border)] bg-[var(--bg-surface)] text-center">
            <p className="text-gray-500 text-xs font-medium leading-relaxed max-w-2xl mx-auto italic">
              Kami menyarankan untuk menggunakan koneksi internet yang stabil saat mengunduh berkas batch. 
              Jika tautan rusak, silakan lapor pada admin melalui media sosial resmi AniStream.

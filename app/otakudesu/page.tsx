@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Link from "next/link";
 import HomeCarousel from "@/components/otakudesu/HomeCarousel";
 import ScheduleSection from "@/components/otakudesu/ScheduleSection";
@@ -6,7 +6,7 @@ import AnimeCard from "@/components/common/AnimeCard";
 import SkeletonCard from "@/components/common/SkeletonCard";
 import Pagination from "@/components/otakudesu/Pagination";
 
-/* ── Interfaces ──────────────────────────── */
+/* â”€â”€ Interfaces â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 type OtakudesuAnime = {
   title: string;
@@ -21,24 +21,24 @@ type OtakudesuAnime = {
   otakudesuUrl: string;
 };
 
-/* ── Fetch Functions ─────────────────────── */
+/* â”€â”€ Fetch Functions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 async function getHomeData() {
-  const res = await fetch("https://www.sankavollerei.com/anime/home", { next: { revalidate: 3600 } });
+  const res = await fetch("https://www.sankavollerei.web.id/anime/home", { next: { revalidate: 3600 } });
   if (!res.ok) return null;
   const json = await res.json();
   return json.data;
 }
 
 async function getScheduleData() {
-  const res = await fetch("https://www.sankavollerei.com/anime/schedule", { next: { revalidate: 3600 } });
+  const res = await fetch("https://www.sankavollerei.web.id/anime/schedule", { next: { revalidate: 3600 } });
   if (!res.ok) return null;
   const json = await res.json();
   return json.data;
 }
 
 async function getOngoingAnime(page: number) {
-  const res = await fetch(`https://www.sankavollerei.com/anime/ongoing-anime?page=${page}`, { next: { revalidate: 1800 } });
+  const res = await fetch(`https://www.sankavollerei.web.id/anime/ongoing-anime?page=${page}`, { next: { revalidate: 1800 } });
   if (!res.ok) return null;
   const json = await res.json();
   return {
@@ -48,7 +48,7 @@ async function getOngoingAnime(page: number) {
 }
 
 async function getCompletedAnime(page: number) {
-  const res = await fetch(`https://www.sankavollerei.com/anime/complete-anime?page=${page}`, { next: { revalidate: 3600 } });
+  const res = await fetch(`https://www.sankavollerei.web.id/anime/complete-anime?page=${page}`, { next: { revalidate: 3600 } });
   if (!res.ok) return null;
   const json = await res.json();
   return {
@@ -76,7 +76,7 @@ export default async function OtakudesuPage(props: { searchParams: Promise<{ ong
 
   return (
     <div className="min-h-screen pb-20">
-      {/* ── Hero Carousel Section ── */}
+      {/* â”€â”€ Hero Carousel Section â”€â”€ */}
       <HomeCarousel data={carouselData} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
@@ -88,7 +88,7 @@ export default async function OtakudesuPage(props: { searchParams: Promise<{ ong
         <section id="ongoing-section" className="animate-fade-in-up scroll-mt-24">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="section-title before:bg-[#ff7675]">Ongoing Terupdate</h2>
+              <h2 className="section-title before:bg-[var(--primary)]">Ongoing Terupdate</h2>
               <p className="text-sm text-gray-500 mt-1">Anime yang sedang tayang (Otakudesu)</p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default async function OtakudesuPage(props: { searchParams: Promise<{ ong
                     poster={anime.poster}
                     href={`/otakudesu/anime/${cleanSlug(anime.href)}`}
                     episodes={anime.episodes}
-                    subText={`${anime.latestReleaseDate} • ${anime.releaseDay}`}
+                    subText={`${anime.latestReleaseDate} â€¢ ${anime.releaseDay}`}
                   />
                 ))}
               </div>
@@ -127,15 +127,15 @@ export default async function OtakudesuPage(props: { searchParams: Promise<{ ong
         <section id="completed-section" className="animate-fade-in-up scroll-mt-24">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="section-title before:bg-[#ff7675]">Tamat (Completed)</h2>
+              <h2 className="section-title before:bg-[var(--primary)]">Tamat (Completed)</h2>
               <p className="text-sm text-gray-500 mt-1">Koleksi anime yang sudah selesai tayang (Otakudesu)</p>
             </div>
             <Link 
               href="/otakudesu/completed" 
               prefetch={false}
-              className="px-4 py-2 rounded-xl glass border border-white/5 text-[10px] font-bold text-gray-400 hover:text-[#ff7675] hover:border-[#ff7675]/20 transition-all uppercase tracking-widest"
+              className="px-4 py-2 rounded-xl glass border border-white/5 text-[10px] font-bold text-gray-400 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-all uppercase tracking-widest"
             >
-              Selengkapnya →
+              Selengkapnya â†’
             </Link>
           </div>
           
@@ -154,7 +154,7 @@ export default async function OtakudesuPage(props: { searchParams: Promise<{ ong
                     poster={anime.poster}
                     href={`/otakudesu/anime/${cleanSlug(anime.href)}`}
                     score={anime.score}
-                    subText={`${anime.episodes} EPISODES • ${anime.lastReleaseDate}`}
+                    subText={`${anime.episodes} EPISODES â€¢ ${anime.lastReleaseDate}`}
                   />
                 ))}
               </div>

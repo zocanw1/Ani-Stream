@@ -1,4 +1,4 @@
-const ANIME_API_BASE_URL = "https://www.sankavollerei.com/anime";
+const ANIME_API_BASE_URL = "https://www.sankavollerei.web.id/anime";
 
 export async function fetchAnimeApi<T>(path: string, revalidate: number): Promise<T> {
   const response = await fetch(`${ANIME_API_BASE_URL}${path}`, {

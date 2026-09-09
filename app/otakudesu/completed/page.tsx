@@ -1,9 +1,9 @@
-import React from "react";
+﻿import React from "react";
 import AnimeCard from "@/components/common/AnimeCard";
 import SkeletonCard from "@/components/common/SkeletonCard";
 import Pagination from "@/components/otakudesu/Pagination";
 
-/* ── Interfaces ──────────────────────────── */
+/* â”€â”€ Interfaces â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 type OtakudesuAnime = {
   title: string;
@@ -26,11 +26,11 @@ type PaginatedAnime = {
   };
 };
 
-/* ── Fetch Functions ─────────────────────── */
+/* â”€â”€ Fetch Functions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 async function getCompletedData(page: number): Promise<PaginatedAnime | null> {
   try {
-    const res = await fetch(`https://www.sankavollerei.com/anime/complete-anime?page=${page}`, {
+    const res = await fetch(`https://www.sankavollerei.web.id/anime/complete-anime?page=${page}`, {
       next: { revalidate: 3600 }
     });
     if (!res.ok) return null;
@@ -53,16 +53,12 @@ export default async function OtakudesuCompletedPage(props: { searchParams: Prom
 
   return (
     <div className="min-h-screen pb-20">
-      {/* ── Header ────────────────────────────────── */}
+      {/* â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <section className="relative overflow-hidden mb-12">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff7675]/10 rounded-full blur-[120px]" />
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
           <div className="max-w-3xl animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-              Anime <span className="gradient-text !from-[#ff7675] !to-[#ff4757]">Tamat</span> (Completed)
+              Anime <span className="text-[var(--primary)]">Tamat</span> (Completed)
             </h1>
             <p className="text-gray-400 text-lg leading-relaxed">
               Daftar seluruh anime Otakudesu yang telah selesai masa tayangnya. Koleksi lengkap dari berbagai musim dan genre.
@@ -87,7 +83,7 @@ export default async function OtakudesuCompletedPage(props: { searchParams: Prom
                   poster={anime.poster}
                   href={`/otakudesu/anime/${cleanSlug(anime.href)}`} 
                   score={anime.score}
-                  subText={`${anime.episodes} EPISODES • ${anime.lastReleaseDate}`}
+                  subText={`${anime.episodes} EPISODES â€¢ ${anime.lastReleaseDate}`}
                   className="animate-fade-in"
                   style={{ animationDelay: `${(idx % 10) * 0.05}s` }}
                 />

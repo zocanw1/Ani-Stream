@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Nunito } from "next/font/google";
 import Link from "next/link";
 import { Play } from "lucide-react";
-import "./globals.css";
 
+import "./globals.css";
 import AuthMenu from "@/components/AuthMenu";
 import MobileDock from "@/components/MobileDock";
 import NavbarLinks from "@/components/NavbarLinks";
@@ -12,13 +12,13 @@ import SourceInitializer from "@/components/SourceInitializer";
 import SourceSwitcher from "@/components/SourceSwitcher";
 
 const geist = Geist({
-  variable: "--font-display",
+  variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
 const nunito = Nunito({
-  variable: "--font-body",
+  variable: "--font-nunito",
   subsets: ["latin"],
   weight: ["600", "700", "800", "900"],
   display: "swap",
@@ -41,19 +41,18 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function Navbar() {
+function SiteHeader() {
   return (
     <header className="site-header">
       <nav className="site-header__inner" aria-label="Navigasi utama">
         <Brand />
-        <SourceSwitcher className="hidden xl:flex" />
-        <NavbarLinks className="hidden md:flex" />
-        <div className="site-header__search"><NavbarSearch /></div>
-        <AuthMenu />
+        <NavbarLinks className="site-header__nav" />
+        <div className="site-header__actions">
+          <div className="site-header__search"><NavbarSearch /></div>
+          <SourceSwitcher className="hidden md:inline-flex" />
+          <AuthMenu />
+        </div>
       </nav>
-      <div className="site-header__mobile-source md:hidden">
-        <SourceSwitcher />
-      </div>
     </header>
   );
 }
@@ -64,7 +63,7 @@ function Footer() {
       <div className="site-footer__inner">
         <Brand />
         <p>Powered by Sanka Vollerei API. Dibuat untuk tujuan edukasi.</p>
-        <span>&copy; {new Date().getFullYear()}</span>
+        <span>&copy; {new Date().getFullYear()} AniStream</span>
       </div>
     </footer>
   );
@@ -72,15 +71,16 @@ function Footer() {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
-      <body className={`${geist.variable} ${nunito.variable} min-h-screen bg-black antialiased`}>
+    <html lang="id" suppressHydrationWarning>
+      <body suppressHydrationWarning className={`${geist.variable} ${nunito.variable} min-h-screen antialiased`}>
         <a href="#main-content" className="skip-link">Lewati ke konten</a>
         <SourceInitializer />
-        <Navbar />
-        <main id="main-content" className="min-h-[70vh]">{children}</main>
+        <SiteHeader />
+        <main id="main-content" className="site-main">{children}</main>
         <Footer />
         <MobileDock />
       </body>
     </html>
   );
 }
+

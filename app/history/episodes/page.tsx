@@ -53,10 +53,9 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
     <div className="min-h-screen pb-20 text-white" style={{background: "var(--bg-deep)"}}>
       <section className="relative overflow-hidden px-4 pb-14 pt-12 sm:px-6 lg:px-8">
         {featured?.poster_url && (
-          <Image src={featured.poster_url} alt="" fill sizes="100vw" className="scale-110 object-cover opacity-20 blur-sm" priority />
+          <Image src={featured.poster_url} alt="" fill sizes="100vw" className="object-cover opacity-20" priority />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[rgba(16,18,23,0.72)]" />
         <div className="relative mx-auto flex max-w-6xl flex-col gap-8 pt-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <p className="text-xs font-black uppercase tracking-[0.35em]" style={{color: "var(--primary)"}}>Watch History</p>
@@ -66,11 +65,11 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
             </p>
           </div>
 
-          <div className="flex w-fit rounded-md border border-white/10 bg-[#141414] p-1">
+          <div className="flex w-fit rounded-md border border-[var(--border)] bg-[var(--bg-surface)] p-1">
             <Link href={animeHistoryHref} className="rounded px-4 py-2 text-xs font-black uppercase tracking-widest text-neutral-300 hover:bg-white/10 hover:text-white">
               Per Anime
             </Link>
-            <Link href="/history/episodes" className="rounded px-4 py-2 text-xs font-black uppercase tracking-widest text-white" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))"}}>
+            <Link href="/history/episodes" className="rounded px-4 py-2 text-xs font-black uppercase tracking-widest text-white" style={{background: "var(--primary)"}}>
               Per Episode
             </Link>
           </div>
@@ -78,7 +77,7 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
       </section>
 
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Filter sumber history" className="flex w-full gap-2 overflow-x-auto rounded-lg border border-white/10 bg-[#141414] p-2">
+        <nav aria-label="Filter sumber history" className="flex w-full gap-2 overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-2">
           {sourceTabs.map((tab) => (
             <Link
               key={tab.value}
@@ -89,7 +88,7 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
                   ? "text-white"
                   : "text-neutral-400 hover:bg-white/10 hover:text-white"
               }`}
-              style={source === tab.value ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))"} : {}}
+              style={source === tab.value ? {background: "var(--primary)"} : {}}
             >
               {tab.label}
             </Link>
@@ -97,7 +96,7 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
         </nav>
 
         {history.length === 0 ? (
-          <div className="rounded-lg border border-white/10 bg-[#141414] p-10 text-center">
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-10 text-center">
             <h2 className="text-xl font-black text-white">Belum ada episode.</h2>
             <p className="mt-2 text-sm font-bold text-neutral-400">Episode yang kamu tonton akan muncul di halaman ini.</p>
             <Link href="/" className="mt-6 inline-flex text-xs font-black uppercase tracking-widest btn-primary">
@@ -111,7 +110,7 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
                 key={item.episode_path}
                 href={item.episode_path}
                 prefetch={false}
-                className="group flex gap-4 rounded-lg border border-white/10 bg-[#141414] p-3 transition-all hover:scale-[1.01] hover:bg-[#1f1f1f]"
+                className="group flex gap-4 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3 transition-all hover:scale-[1.01] hover:border-[var(--primary)]"
               >
                 {item.poster_url ? (
                   <span className="relative h-28 w-20 flex-shrink-0 overflow-hidden rounded-md">
@@ -133,14 +132,14 @@ export default async function EpisodeHistoryPage({ searchParams }: EpisodeHistor
                       <span className="block h-1 overflow-hidden rounded-full bg-white/10">
                         <span
                           className="block h-full"
-                          style={{background: "linear-gradient(90deg, var(--primary), var(--secondary))", width: `${Math.max(0, Math.min(100, item.progress_percent))}%`}}
+                          style={{background: "var(--primary)", width: `${Math.max(0, Math.min(100, item.progress_percent))}%`}}
                         />
                       </span>
                     </span>
                   )}
                   <span className="mt-3 text-[10px] font-black uppercase tracking-widest text-neutral-600">{formatDate(item.watched_at)}</span>
                 </span>
-                <span className="hidden items-center self-center rounded px-4 py-3 text-[10px] font-black uppercase tracking-widest text-white transition-all sm:flex" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))"}}>
+                <span className="hidden items-center self-center rounded px-4 py-3 text-[10px] font-black uppercase tracking-widest text-white transition-all sm:flex" style={{background: "var(--primary)"}}>
                   Tonton
                 </span>
               </Link>

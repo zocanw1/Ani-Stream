@@ -45,9 +45,9 @@ export default function LoginPanel({ initialMode, nextPath }: LoginPanelProps) {
       <h2 className="mt-2 text-2xl font-black">{mode === "login" ? "Masuk ke AniStream" : "Buat akun AniStream"}</h2>
       <p className="mt-2 text-xs font-bold leading-6 text-neutral-500">{mode === "login" ? "Buka history dan lanjutkan episode terakhir." : "Daftar dengan email dan password minimal 6 karakter."}</p>
 
-      <div className="mt-6 grid grid-cols-2 rounded-md border border-white/10 bg-black/35 p-1">
+      <div className="mt-6 grid grid-cols-2 rounded-md border border-[var(--border)] bg-[var(--bg-deep)] p-1">
         <button type="button" onClick={() => selectMode("login")} className={`rounded py-3 text-xs font-black ${mode === "login" ? "bg-white text-black" : "text-neutral-400 hover:text-white"}`}>Masuk</button>
-        <button type="button" onClick={() => selectMode("register")} className={`rounded py-3 text-xs font-black ${mode === "register" ? "text-white" : "text-neutral-400 hover:text-white"}`} style={mode === "register" ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))"} : {}}>Daftar</button>
+        <button type="button" onClick={() => selectMode("register")} className={`rounded py-3 text-xs font-black ${mode === "register" ? "text-white" : "text-neutral-400 hover:text-white"}`} style={mode === "register" ? {background: "var(--primary)"} : {}}>Daftar</button>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">

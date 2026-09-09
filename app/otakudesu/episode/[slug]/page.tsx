@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isAnimeNotFoundResponse } from "@/lib/anime-response";
@@ -6,7 +6,7 @@ import OtakudesuEpisodeClient, { EpisodeData } from "./OtakudesuEpisodeClient";
 
 // Helper to fetch data on server
 async function getEpisodeData(slug: string): Promise<EpisodeData | null> {
-  const res = await fetch(`https://www.sankavollerei.com/anime/episode/${slug}`, {
+  const res = await fetch(`https://www.sankavollerei.web.id/anime/episode/${slug}`, {
     next: { revalidate: 3600 }
   });
   const json = await res.json().catch(() => null) as { data?: EpisodeData | null } | null;
@@ -25,12 +25,12 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   
   if (!data) {
     return {
-      title: "Episode Tidak Ditemukan — AniStream",
+      title: "Episode Tidak Ditemukan â€” AniStream",
     };
   }
 
   return {
-    title: `Nonton ${data.title} Sub Indo — AniStream`,
+    title: `Nonton ${data.title} Sub Indo â€” AniStream`,
     description: `Nonton streaming online ${data.title} subtitle Indonesia kualitas terbaik (SD, HD, Full HD) di AniStream. Layanan streaming anime tercepat dan terlengkap.`,
     openGraph: {
       title: data.title,

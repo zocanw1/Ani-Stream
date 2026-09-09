@@ -115,10 +115,6 @@ export default function BatchPageClient({ initialData }: { initialData: BatchRes
     <div className="min-h-screen pb-20">
       {/* ── Header ────────────────────────────────── */}
       <section className="relative overflow-hidden mb-12">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#6c5ce7]/10 rounded-full blur-[120px]" />
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
           <div className="max-w-3xl animate-fade-in-up">
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
@@ -158,24 +154,24 @@ export default function BatchPageClient({ initialData }: { initialData: BatchRes
                 >
                   <div className="poster-card aspect-[3/4]">
                     <Image src={anime.poster} alt={anime.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute top-2 left-2 rounded px-2 py-0.5 z-10 shadow-lg" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 8px var(--primary-glow)"}}>
+                    <div className="absolute top-2 left-2 rounded px-2 py-0.5 z-10 shadow-lg" style={{background: "var(--primary)"}}>
                       <span className="text-[10px] font-black text-white italic tracking-tighter uppercase">BATCH</span>
                     </div>
                     {anime.score && anime.score !== "0" && (
-                      <div className="absolute top-2 right-2 rounded px-1.5 py-0.5 z-10 shadow-lg" style={{background: "var(--gold)", boxShadow: "0 0 8px var(--gold-glow)"}}>
-                        <span className="text-[10px] font-black text-white">⭐ {anime.score}</span>
+                      <div className="absolute top-2 right-2 rounded px-1.5 py-0.5 z-10 shadow-lg" style={{background: "var(--gold)"}}>
+                        <span className="text-[10px] font-black text-[#221b00]">⭐ {anime.score}</span>
                       </div>
                     )}
-                    <div className="absolute inset-x-0 bottom-0 p-3 pt-12 bg-gradient-to-t from-black via-black/60 to-transparent z-10">
+                    <div className="absolute inset-x-0 bottom-0 p-3 pt-12 bg-[rgba(16,18,23,0.72)] z-10">
                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-2 inline-block ${
-                         anime.status === 'Completed' ? 'bg-green-500/20 text-green-400' : 'bg-blue-500/20 text-blue-400'
+                         anime.status === 'Completed' ? 'bg-green-500/20 text-green-400' : 'bg-[var(--primary-soft)] text-[var(--primary)]'
                        }`}>
                          {anime.status}
                        </span>
-                    </div>
+                  </div>
                   </div>
                   <div className="mt-4 space-y-2">
-                    <h3 className="text-sm font-bold text-gray-200 group-hover:text-[#a29bfe] line-clamp-2 leading-snug transition-colors">{anime.title}</h3>
+                    <h3 className="text-sm font-bold text-gray-200 group-hover:text-[var(--primary)] line-clamp-2 leading-snug transition-colors">{anime.title}</h3>
                     <div className="flex flex-wrap gap-1">
                       {anime.genreList?.slice(0, 2).map((g, i) => (
                         <span key={i} className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">{g.title}</span>
@@ -209,7 +205,7 @@ export default function BatchPageClient({ initialData }: { initialData: BatchRes
                           ? "text-white scale-110"
                           : "text-gray-500 hover:text-gray-300 glass"
                       }`}
-                      style={page === p ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 12px var(--primary-glow)"} : {}}
+                      style={page === p ? {background: "var(--primary)"} : {}}
                     >
                       {p}
                     </button>

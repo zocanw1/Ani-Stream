@@ -115,16 +115,16 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
             <Link
               href={`/anime/${data.animeId}`}
               prefetch={false}
-              className="mt-1 flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 hover:bg-[#6c5ce7]/20 border border-white/10 flex items-center justify-center transition-all group active:scale-95"
+              className="mt-1 flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 hover:bg-[var(--primary-soft)] border border-white/10 flex items-center justify-center transition-all group active:scale-95"
             >
-              <svg className="w-5 h-5 text-gray-400 group-hover:text-[#a29bfe]" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
+              <svg className="w-5 h-5 text-gray-400 group-hover:text-[var(--primary)]" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
               </svg>
             </Link>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight drop-shadow-md">{data.title}</h1>
               <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-bold font-sans">
-                <span className="px-2 py-1 rounded uppercase tracking-widest text-[10px]" style={{background: "rgba(124,58,237,0.2)", color: "var(--secondary)"}}>Episode</span>
+                <span className="px-2 py-1 rounded uppercase tracking-widest text-[10px]" style={{background: "var(--primary-soft)", color: "var(--primary)"}}>Episode</span>
                 <span className="text-gray-500 flex items-center gap-1.5 uppercase tracking-[0.2em] text-[9px]">
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   {data.releasedOn}
@@ -150,8 +150,8 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
             className="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/60 bg-black aspect-video relative group/player"
           >
             {switching && (
-              <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-3 animate-fade-in">
-                <div className="w-12 h-12 border-4 border-[#6c5ce7]/20 border-t-[#6c5ce7] rounded-full animate-spin shadow-lg shadow-[#6c5ce7]/20" />
+              <div className="absolute inset-0 z-20 bg-[rgba(16,18,23,0.9)] flex flex-col items-center justify-center gap-3 animate-fade-in">
+                <div className="w-12 h-12 border-4 border-[var(--primary-soft)] border-t-[var(--primary)] rounded-full animate-spin" />
                 <span className="text-[10px] font-black uppercase text-white tracking-[0.3em] animate-pulse">Switching Server...</span>
               </div>
             )}
@@ -174,7 +174,7 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
                               ? "text-white"
                               : "text-gray-500 hover:text-white hover:bg-white/10 disabled:cursor-wait disabled:opacity-50"
                           }`}
-                          style={activeServer === server.serverId ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 12px var(--primary-glow)"} : {}}
+                          style={activeServer === server.serverId ? {background: "var(--primary)"} : {}}
                           onClick={() => fetchServerUrl(server.serverId)}
                         >
                           {server.title.split(' ')[0]}
@@ -212,7 +212,7 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
             <section className="glass rounded-[2rem] overflow-hidden border border-white/5 shadow-2xl">
               <div className="p-8 border-b border-white/5 flex items-center justify-between flex-wrap gap-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-xl" style={{background: "linear-gradient(135deg, var(--primary), var(--secondary))", boxShadow: "0 0 16px var(--primary-glow)"}}>
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-xl" style={{background: "var(--primary)"}}>
                     <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
                   </div>
                   <div>
@@ -250,7 +250,7 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
                           ? "text-white scale-105"
                           : "bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:border-white/10"
                       }`}
-                      style={selectedQuality === q.title ? {background: "linear-gradient(135deg, var(--primary), var(--secondary))", borderColor: "transparent", boxShadow: "0 0 20px var(--primary-glow)"} : {}}
+                      style={selectedQuality === q.title ? {background: "var(--primary)", borderColor: "transparent"} : {}}
                     >
                       {q.title}
                     </button>
@@ -300,7 +300,7 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
                     <Link key={i} href={`/anime/episode/${cleanEpisodeSlug(ep.href)}`} prefetch={false} className="group flex gap-4 glass p-3 rounded-2xl border border-white/5 hover:bg-white/[0.04] transition-all hover-glow">
                       <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 relative shadow-lg">
                          <Image src={ep.poster} alt={ep.title} fill sizes="5rem" className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[rgba(16,18,23,0.6)]" />
                       </div>
                       <div className="flex-1 py-1 flex flex-col justify-center min-w-0">
                         <h4 className="text-[12px] font-black text-gray-300 group-hover:text-white line-clamp-2 leading-tight transition-colors">{ep.title}</h4>
@@ -326,7 +326,7 @@ export default function EpisodeDetailClient({ initialData, slug }: EpisodeDetail
                         <h4 className="text-[11px] font-black text-gray-300 group-hover:text-white line-clamp-2 leading-tight transition-colors">{anime.title}</h4>
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {anime.genreList.slice(0, 2).map((g, gi) => (
-                            <span key={gi} className="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest" style={{background: "rgba(124,58,237,0.1)", color: "var(--secondary)"}}>{g.title}</span>
+                            <span key={gi} className="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest" style={{background: "var(--primary-soft)", color: "var(--primary)"}}>{g.title}</span>
                           ))}
                         </div>
                       </div>

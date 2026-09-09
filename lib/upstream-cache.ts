@@ -1,6 +1,6 @@
-import { throttledFetch } from "./upstream-queue";
+﻿import { throttledFetch } from "./upstream-queue";
 
-const ANIME_API_BASE_URL = "https://www.sankavollerei.com/anime";
+const ANIME_API_BASE_URL = "https://www.sankavollerei.web.id/anime";
 
 type CacheEntry<T> = {
   data: T;

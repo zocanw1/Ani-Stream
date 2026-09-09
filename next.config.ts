@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.sankavollerei.com",
+  "connect-src 'self' https://www.sankavollerei.web.id",
   "frame-src https:",
   "media-src 'self' blob: https:",
   "object-src 'none'",
@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "www.sankavollerei.com",
+        hostname: "www.sankavollerei.web.id",
       },
       {
         protocol: "https",
