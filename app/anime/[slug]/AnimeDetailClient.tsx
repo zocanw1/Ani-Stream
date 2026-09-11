@@ -254,7 +254,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                            </h3>
                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6">
                              {format.qualities.map((q, qIdx) => (
-                               <div key={qIdx} className="bg-white/[0.03] rounded-3xl p-6 border border-white/[0.05] transition-all group hover-glow">
+                               <div key={qIdx} className="bg-white/[0.03] rounded-3xl p-6 border border-white/[0.05] transition-all group">
                                   <div className="flex items-center justify-between mb-6">
                                      <div className="flex flex-col">
                                         <span className="text-lg font-black" style={{color: "var(--secondary)"}}>{q.title}</span>
@@ -270,7 +270,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                                         key={sIdx} 
                                         href={server.url} 
                                         target="_blank" 
-                                        className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-center text-gray-400 hover:text-white transition-all uppercase tracking-tighter hover-glow"
+                                        className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-center text-gray-400 hover:text-white transition-all uppercase tracking-tighter"
                                        >
                                          {server.title}
                                        </a>
@@ -315,7 +315,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                     key={idx} 
                     href={`/anime/episode/${cleanEpisodeSlug(ep.href)}`} 
                     prefetch={false} 
-                    className="group relative glass p-5 rounded-2xl border border-white/[0.04] hover:bg-white/[0.02] transition-all overflow-hidden flex flex-col justify-between min-h-[120px] hover-glow"
+                    className="group relative glass p-5 rounded-2xl border border-white/[0.04] hover:bg-white/[0.02] transition-all overflow-hidden flex flex-col justify-between min-h-[120px]"
                   >
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     
@@ -357,7 +357,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
                <h2 className="section-title mb-6">Genre</h2>
                <div className="flex flex-wrap gap-2 text-[11px] font-bold">
                  {data.genreList.map((g, i) => (
-                   <span key={i} className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-gray-400 hover:text-white transition-all cursor-default uppercase tracking-widest hover-glow">
+                   <span key={i} className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-gray-400 hover:text-white transition-all cursor-default uppercase tracking-widest">
                      {g.title}
                    </span>
                  ))}

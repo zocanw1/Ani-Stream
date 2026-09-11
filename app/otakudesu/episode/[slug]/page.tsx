@@ -5,7 +5,7 @@ import { isAnimeNotFoundResponse } from "@/lib/anime-response";
 import OtakudesuEpisodeClient, { EpisodeData } from "./OtakudesuEpisodeClient";
 
 // The episode endpoint has no poster; the anime detail endpoint provides it.
-// A failure here is non-fatal — the play gate falls back to a plain surface.
+// A failure here is non-fatal: the play gate falls back to a plain surface.
 async function getAnimePoster(animeId: string): Promise<string> {
   try {
     const res = await fetch(`https://www.sankavollerei.web.id/anime/anime/${animeId}`, {

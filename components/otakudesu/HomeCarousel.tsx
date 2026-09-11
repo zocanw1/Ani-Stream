@@ -44,7 +44,7 @@ export default function HomeCarousel({ data }: { data: OtakudesuAnime[] }) {
             <div className="absolute inset-0">
               <Image src={data[currentSlide].poster} alt="" fill className="object-cover" priority />
             </div>
-            {/* Solid legibility panel — no gradient */}
+            {/* Solid legibility panel, no gradient */}
             <div className="absolute inset-x-0 bottom-0 bg-[rgba(16,18,23,0.94)] px-6 py-8 sm:px-12 lg:px-16">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="px-3 py-1 rounded-lg bg-[var(--primary)] text-white text-[10px] font-black uppercase tracking-widest">

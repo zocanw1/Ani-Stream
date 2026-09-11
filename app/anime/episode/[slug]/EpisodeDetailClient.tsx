@@ -2,8 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import WatchRecorder from "@/components/WatchRecorder";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight, Clock3, Download, ListVideo, Play } from "lucide-react";
+import WatchRecorder from "@/components/WatchRecorder";
 import MobileFullscreenPlayer from "@/components/MobileFullscreenPlayer";
 
 type DownloadUrl = { title: string; url: string };
@@ -95,7 +96,6 @@ export default function EpisodeDetailClient({ initialData, slug, animeMeta = nul
     container.scrollTop = active.offsetTop - container.clientHeight / 2 + active.clientHeight / 2;
   }, [slug, episodeList.length]);
 
-
   const fetchServerUrl = async (serverId: string) => {
     try {
       setSwitching(true);
@@ -121,12 +121,12 @@ export default function EpisodeDetailClient({ initialData, slug, animeMeta = nul
     }
   };
 
-  const currentFormatData = data.downloadUrl.formats.find(f => f.title === selectedFormat);
-  const currentQualityData = currentFormatData?.qualities.find(q => q.title === selectedQuality);
+  const currentFormatData = data.downloadUrl.formats.find((format) => format.title === selectedFormat);
+  const currentQualityData = currentFormatData?.qualities.find((quality) => quality.title === selectedQuality);
   const animeTitle = data.title.split(" Episode")[0] || data.title;
 
   return (
-    <div className="min-h-screen animate-fade-in font-sans">
+    <div className="container-page" style={{ paddingBottom: 48 }}>
       <WatchRecorder
         source="samehadaku"
         animeSlug={data.animeId}
@@ -138,310 +138,266 @@ export default function EpisodeDetailClient({ initialData, slug, animeMeta = nul
         episodePath={`/anime/episode/${slug}`}
         playerSrc={streamingUrl}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
-
-        {/* ── Title & Meta ──────────────────────────── */}
-        <div className="space-y-4">
-          <div className="flex items-start gap-4">
-            <Link
-              href={`/anime/${data.animeId}`}
-              prefetch={false}
-              className="mt-1 flex-shrink-0 w-10 h-10 rounded-xl bg-white/5 hover:bg-[var(--primary-soft)] border border-white/10 flex items-center justify-center transition-all group active:scale-95"
-            >
-              <svg className="w-5 h-5 text-gray-400 group-hover:text-[var(--primary)]" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-              </svg>
-            </Link>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight drop-shadow-md">{data.title}</h1>
-              <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-bold font-sans">
-                <span className="px-2 py-1 rounded uppercase tracking-widest text-[10px]" style={{background: "var(--primary-soft)", color: "var(--primary)"}}>Episode</span>
-                <span className="text-gray-500 flex items-center gap-1.5 uppercase tracking-[0.2em] text-[9px]">
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor"><path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                  {data.releasedOn}
-                </span>
-              </div>
-            </div>
-          </div>
-          
-          <div className="flex flex-wrap gap-2">
-            {data.genreList.map((genre) => (
-              <span key={genre.genreId} className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg bg-white/5 border border-white/10 text-gray-500 hover:text-white transition-colors hover-glow">
-                {genre.title}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Video Player ──────────────────────────── */}
-        <div className="space-y-4">
-          {playStarted ? (
-            <MobileFullscreenPlayer
-              src={streamingUrl}
-              title={data.title}
-              className="rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/60 bg-black aspect-video relative group/player"
-            >
-              {switching && (
-                <div className="absolute inset-0 z-20 bg-[rgba(16,18,23,0.9)] flex flex-col items-center justify-center gap-3 animate-fade-in">
-                  <div className="w-12 h-12 border-4 border-[var(--primary-soft)] border-t-[var(--primary)] rounded-full animate-spin" />
-                  <span className="text-[10px] font-black uppercase text-white tracking-[0.3em] animate-pulse">Switching Server...</span>
-                </div>
-              )}
-            </MobileFullscreenPlayer>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPlayStarted(true)}
-              aria-label={`Putar ${data.title}`}
-              className="relative block w-full aspect-video overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl shadow-black/60 bg-[var(--bg-surface)] group cursor-pointer"
-            >
-              {data.poster && (
-                <Image
-                  src={data.poster}
-                  alt={data.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
-                />
-              )}
-              <div className="absolute inset-0 bg-[rgba(16,18,23,0.55)]" />
-              <span className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4">
-                <span
-                  className="w-20 h-20 rounded-full flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110"
-                  style={{background: "var(--primary)"}}
-                >
-                  <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l11-6.86a1.04 1.04 0 000-1.76l-11-6.86A1.04 1.04 0 008 5.14z" />
-                  </svg>
-                </span>
-                <span className="text-[11px] font-black uppercase text-white tracking-[0.3em]">Putar Episode</span>
-                <span className="text-[10px] font-bold text-gray-400 tracking-wide">Video dimuat setelah tombol play ditekan — pilih server di bawah jika error</span>
-              </span>
-            </button>
-          )}
-
-          <div className="flex flex-col gap-4">
-            {/* Server & Resolution Picker */}
-            <div className="glass p-6 rounded-[2rem] border border-white/5 space-y-5 shadow-xl">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
-                <h3 className="text-[10px] font-black text-white uppercase tracking-widest opacity-60">Pilih Server Streaming</h3>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {data.server.qualities.map((qual) => (
-                  qual.serverList.length > 0 && (
-                    <div key={qual.title} className="bg-white/[0.02] p-4 rounded-2xl border border-white/[0.04] transition-all hover:border-white/10">
-                      <span className="text-[9px] font-black text-gray-500 uppercase block mb-3 tracking-widest">{qual.title} RESOLUTION</span>
-                      <div className="flex flex-wrap gap-2">
-                        {qual.serverList.map((server) => (
-                          <button
-                            key={server.serverId}
-                            type="button"
-                            disabled={switching}
-                            onClick={() => {
-                              setPlayStarted(true);
-                              void fetchServerUrl(server.serverId);
-                            }}
-                            className={`px-4 py-2.5 text-[10px] font-black uppercase tracking-tighter rounded-xl transition-all border active:scale-95 ${
-                              activeServer === server.serverId
-                                ? "bg-[var(--primary)] border-[var(--primary)] text-white shadow-xl"
-                                : "bg-white/5 border-white/5 text-gray-400 hover:text-white hover:bg-white/10 disabled:cursor-wait disabled:opacity-50"
-                            }`}
-                          >
-                            {server.title.trim()}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )
+      <header style={{ margin: "18px 0 16px" }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+          <Link
+            href={`/anime/${data.animeId}`}
+            prefetch={false}
+            className="catalog-heading__icon"
+            aria-label="Kembali ke detail anime"
+          >
+            <ChevronLeft size={17} />
+          </Link>
+          <div>
+            <h1 className="episode-title">{data.title}</h1>
+            <p className="episode-meta" style={{ marginTop: 6 }}>
+              <Clock3 size={13} />
+              {data.releasedOn}
+            </p>
+            {data.genreList.length > 0 && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
+                {data.genreList.map((genre) => (
+                  <span key={genre.genreId} className="badge">{genre.title}</span>
                 ))}
               </div>
-              {serverSwitchError && (
-                <p role="alert" className="text-center text-xs font-bold text-red-400">
-                  {serverSwitchError}
-                </p>
-              )}
-            </div>
-
-            {/* Prev / Next */}
-            <div className="flex items-center gap-3">
-              {data.hasPrevEpisode && data.prevEpisode && (
-                <Link href={`/anime/episode/${cleanEpisodeSlug(data.prevEpisode.href)}`} prefetch={false} className="flex-1 py-4 glass border border-white/5 hover:border-[var(--primary)] rounded-[20px] text-[11px] font-black uppercase text-gray-400 hover:text-white transition-all text-center flex items-center justify-center gap-2 group active:scale-95">
-                  <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor"><path d="M15 19l-7-7 7-7" /></svg>
-                  Previous
-                </Link>
-              )}
-              <Link
-                href={`/anime/${data.animeId}`}
-                prefetch={false}
-                className="px-8 py-4 glass border border-white/5 hover:bg-white/5 rounded-[20px] text-[11px] font-black uppercase text-gray-400 hover:text-white transition-all hidden sm:flex items-center gap-3 active:scale-95"
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-                List
-              </Link>
-              {data.hasNextEpisode && data.nextEpisode && (
-                <Link href={`/anime/episode/${cleanEpisodeSlug(data.nextEpisode.href)}`} prefetch={false} className="flex-1 py-4 bg-[var(--primary)] hover:bg-[var(--primary-dim)] rounded-[20px] text-[11px] font-black uppercase text-white transition-all text-center flex items-center justify-center gap-2 group active:scale-95">
-                  Next
-                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor"><path d="M9 5l7 7-7 7" /></svg>
-                </Link>
-              )}
-            </div>
+            )}
           </div>
         </div>
+      </header>
 
-        <div className="grid lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2 space-y-12">
-            {/* ── Download Section ──────────────────────── */}
-            <section className="glass rounded-[2rem] overflow-hidden border border-white/5 shadow-2xl">
-              <div className="p-8 border-b border-white/5 flex items-center justify-between flex-wrap gap-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-xl" style={{background: "var(--primary)"}}>
-                    <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-black text-white uppercase tracking-tight">Unduh Episode</h2>
-                    <p className="text-[10px] text-gray-500 font-bold tracking-[0.3em] uppercase mt-1">Pilih format & kualitas</p>
-                  </div>
-                </div>
+      {playStarted ? (
+        <MobileFullscreenPlayer src={streamingUrl} title={data.title} className="episode-player">
+          {switching && (
+            <div className="switch-overlay" role="status">
+              <span className="switch-overlay__spinner" aria-hidden="true" />
+              Ganti server
+            </div>
+          )}
+        </MobileFullscreenPlayer>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlayStarted(true)}
+          className="play-gate"
+          aria-label={`Putar ${data.title}`}
+        >
+          {data.poster && (
+            <Image
+              src={data.poster}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 66vw"
+              className="play-gate__poster"
+            />
+          )}
+          <span className="play-gate__shade" aria-hidden="true" />
+          <span className="play-gate__cta">
+            <span className="play-gate__button">
+              <Play size={26} fill="currentColor" />
+            </span>
+            <span className="play-gate__label">Putar Episode</span>
+            <span className="play-gate__hint">Video dimuat setelah tombol putar ditekan. Pilih server di bawah jika gagal.</span>
+          </span>
+        </button>
+      )}
 
-                <div className="flex p-1.5 bg-white/[0.03] rounded-2xl border border-white/[0.05] ring-1 ring-white/5">
-                  {data.downloadUrl.formats.map((f) => (
+      <section className="episode-panel" style={{ marginTop: 16 }} aria-label="Server streaming">
+        <div className="episode-panel__head">
+          <h2 className="section-title">Server Streaming</h2>
+          {serverSwitchError && (
+            <p role="alert" style={{ color: "var(--danger)", fontSize: 12, fontWeight: 700 }}>
+              {serverSwitchError}
+            </p>
+          )}
+        </div>
+        <div className="server-grid">
+          {data.server.qualities.map((qual) =>
+            qual.serverList.length > 0 && (
+              <div className="server-group" key={qual.title}>
+                <span className="server-group__label">{qual.title}</span>
+                <div className="server-group__options">
+                  {qual.serverList.map((server) => (
                     <button
-                      key={f.title}
+                      key={server.serverId}
+                      type="button"
+                      className="server-pill"
+                      disabled={switching}
+                      aria-pressed={activeServer === server.serverId}
                       onClick={() => {
-                        setSelectedFormat(f.title);
-                        if (f.qualities.length > 0) setSelectedQuality(f.qualities[0].title);
+                        setPlayStarted(true);
+                        void fetchServerUrl(server.serverId);
                       }}
-                      className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
-                        selectedFormat === f.title ? "bg-white/10 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"
-                      }`}
                     >
-                      {f.title.split(' ')[0]}
+                      {server.title.trim()}
                     </button>
                   ))}
                 </div>
               </div>
-
-              <div className="p-8 space-y-8">
-                <div className="flex flex-wrap gap-2">
-                  {currentFormatData?.qualities.map((q) => (
-                    <button
-                      key={q.title}
-                      onClick={() => setSelectedQuality(q.title)}
-                      className={`px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] transition-all border ${
-                        selectedQuality === q.title
-                          ? "text-white scale-105"
-                          : "bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:border-white/10"
-                      }`}
-                      style={selectedQuality === q.title ? {background: "var(--primary)", borderColor: "transparent"} : {}}
-                    >
-                      {q.title}
-                    </button>
-                  ))}
-                </div>
-
-                {currentQualityData && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                    {currentQualityData.urls.map((dl) => (
-                      <a
-                        key={dl.title}
-                        href={dl.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-center p-4 rounded-[20px] bg-white/[0.02] border border-white/[0.04] text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-white transition-all text-center leading-tight active:scale-95 hover-glow"
-                      >
-                        {dl.title}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* ── Ringkasan ────────────────────── */}
-            <section className="space-y-6">
-              <h3 className="section-title tracking-[0.3em]">Ringkasan Episode</h3>
-              <div className="glass p-8 rounded-[2rem] border border-white/5 space-y-6 shadow-xl">
-                {data.synopsis ? (
-                  data.synopsis.paragraphs?.map((p, i) => (
-                    <p key={i} className="text-sm leading-loose text-gray-400 font-medium animate-fade-in" style={{ animationDelay: `${i * 0.1}s` }}>{p}</p>
-                  ))
-                ) : (
-                  <p className="italic text-gray-500 text-center py-4">Ringkasan tidak tersedia untuk episode ini.</p>
-                )}
-              </div>
-            </section>
-          </div>
-
-          <aside className="space-y-10">
-            {/* ── Full Episode List ──────────────────── */}
-            {episodeList.length > 0 && (
-              <section className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <h3 className="section-title tracking-[0.2em]">Daftar Episode</h3>
-                  <span className="px-3 py-1 bg-white/5 rounded-xl text-[10px] font-black text-gray-500 border border-white/5">{episodeList.length} ITEMS</span>
-                </div>
-                <div ref={episodeListRef} className="relative space-y-3 max-h-[700px] overflow-y-auto pr-3 custom-scrollbar">
-                  {episodeList.map((ep, i) => {
-                    const isActive = ep.episodeId === slug || cleanEpisodeSlug(ep.href) === slug;
-                    const epNumber = readEpisodeNumber(ep);
-                    return (
-                      <Link
-                        key={`${ep.episodeId}-${i}`}
-                        ref={isActive ? activeEpisodeRef : undefined}
-                        href={`/anime/episode/${cleanEpisodeSlug(ep.href)}`}
-                        prefetch={false}
-                        className={`group flex items-center gap-4 p-3.5 rounded-2xl border transition-all active:scale-[0.98] ${
-                          isActive
-                            ? "bg-[var(--primary-soft)] border-[var(--primary)]"
-                            : "glass border-white/5 hover:bg-white/[0.04] hover:border-white/10"
-                        }`}
-                      >
-                        <div className={`w-11 h-11 rounded-xl flex items-center justify-center font-black text-[11px] flex-shrink-0 transition-all ${
-                          isActive
-                            ? "bg-[var(--primary)] text-white shadow-xl"
-                            : "bg-white/5 text-gray-500 group-hover:text-white group-hover:bg-[var(--primary-soft)] group-hover:scale-105"
-                        }`}>
-                          {epNumber ?? "EP"}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className={`text-[12px] font-black truncate transition-colors ${isActive ? "text-white" : "text-gray-400 group-hover:text-gray-200"}`}>{ep.title}</h4>
-                          <p className="text-[9px] text-gray-500 font-black uppercase mt-2 tracking-widest opacity-60">{ep.date || ep.releaseDate || "Ready to Stream"}</p>
-                        </div>
-                        {isActive && <span className="w-2 h-2 rounded-full flex-shrink-0" style={{background: "var(--primary)"}} />}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
-            {/* ── Recommended Movies ────────────────────── */}
-            {data.movie?.animeList && data.movie.animeList.length > 0 && (
-              <section className="space-y-6">
-                <h3 className="section-title tracking-[0.3em]">Rekomendasi Film</h3>
-                <div className="space-y-4">
-                  {data.movie.animeList.slice(0, 5).map((anime, i) => (
-                    <Link key={i} href={`/anime/${cleanAnimeSlug(anime.href)}`} prefetch={false} className="group flex gap-4 h-24 glass p-3 rounded-2xl border border-white/5 hover:bg-white/[0.04] transition-all hover-glow">
-                      <div className="relative w-16 h-full rounded-xl overflow-hidden flex-shrink-0 shadow-lg border border-white/10">
-                         <Image src={anime.poster} alt={anime.title} fill sizes="4rem" className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                      </div>
-                      <div className="flex-1 py-1 flex flex-col justify-center">
-                        <h4 className="text-[11px] font-black text-gray-300 group-hover:text-white line-clamp-2 leading-tight transition-colors">{anime.title}</h4>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {anime.genreList.slice(0, 2).map((g, gi) => (
-                            <span key={gi} className="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest" style={{background: "var(--primary-soft)", color: "var(--primary)"}}>{g.title}</span>
-                          ))}
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            )}
-          </aside>
+            )
+          )}
         </div>
+        <nav className="episode-nav" aria-label="Navigasi episode">
+          {data.hasPrevEpisode && data.prevEpisode ? (
+            <Link
+              href={`/anime/episode/${cleanEpisodeSlug(data.prevEpisode.href)}`}
+              prefetch={false}
+              className="episode-nav__btn"
+            >
+              <ChevronLeft size={15} /> Episode Sebelumnya
+            </Link>
+          ) : (
+            <span />
+          )}
+          <Link href={`/anime/${data.animeId}`} prefetch={false} className="episode-nav__btn">
+            <ListVideo size={15} /> Detail Anime
+          </Link>
+          {data.hasNextEpisode && data.nextEpisode ? (
+            <Link
+              href={`/anime/episode/${cleanEpisodeSlug(data.nextEpisode.href)}`}
+              prefetch={false}
+              className="episode-nav__btn episode-nav__btn--primary"
+            >
+              Episode Selanjutnya <ChevronRight size={15} />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </section>
+
+      {/* EPISODE-LAYOUT */}
+      <div className="episode-layout" style={{ marginTop: 24 }}>
+        <div>
+          <section className="episode-panel" aria-label="Unduh episode">
+            <div className="episode-panel__head">
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span className="catalog-heading__icon"><Download size={16} /></span>
+                <h2 className="section-title">Unduh Episode</h2>
+              </div>
+              <div className="quality-tabs">
+                {data.downloadUrl.formats.map((format) => (
+                  <button
+                    key={format.title}
+                    type="button"
+                    className="quality-tab"
+                    aria-pressed={selectedFormat === format.title}
+                    onClick={() => {
+                      setSelectedFormat(format.title);
+                      if (format.qualities.length > 0) setSelectedQuality(format.qualities[0].title);
+                    }}
+                  >
+                    {format.title.split(" ")[0]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="quality-tabs" style={{ marginBottom: 14 }}>
+              {currentFormatData?.qualities.map((quality) => (
+                <button
+                  key={quality.title}
+                  type="button"
+                  className="quality-tab"
+                  aria-pressed={selectedQuality === quality.title}
+                  onClick={() => setSelectedQuality(quality.title)}
+                >
+                  {quality.title}
+                </button>
+              ))}
+            </div>
+
+            {currentQualityData ? (
+              <div className="download-grid">
+                {currentQualityData.urls.map((download) => (
+                  <a
+                    key={download.title}
+                    href={download.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="download-link"
+                  >
+                    {download.title}
+                    <Download size={14} />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
+                Pilih kualitas untuk memunculkan link unduhan.
+              </p>
+            )}
+          </section>
+
+          {/* EPISODE-EXTRA */}
+          <section className="episode-panel" aria-label="Ringkasan episode">
+            <div className="episode-panel__head">
+              <h2 className="section-title">Ringkasan</h2>
+            </div>
+            <div className="synopsis-block">
+              {data.synopsis ? (
+                data.synopsis.paragraphs?.map((paragraph, i) => <p key={i}>{paragraph}</p>)
+              ) : (
+                <p style={{ color: "var(--text-dim)" }}>Ringkasan tidak tersedia untuk episode ini.</p>
+              )}
+            </div>
+          </section>
+
+          {data.movie?.animeList && data.movie.animeList.length > 0 && (
+            <section className="episode-panel" aria-label="Rekomendasi film">
+              <div className="episode-panel__head">
+                <h2 className="section-title">Rekomendasi Film</h2>
+              </div>
+              <div className="ranked-list">
+                {data.movie.animeList.slice(0, 5).map((anime, i) => (
+                  <Link key={i} href={`/anime/${cleanAnimeSlug(anime.href)}`} prefetch={false} className="ranked-card">
+                    <span className="ranked-card__poster">
+                      <Image src={anime.poster} alt="" fill sizes="46px" className="object-cover" />
+                    </span>
+                    <span className="ranked-card__copy">
+                      <strong>{anime.title}</strong>
+                      <span>{anime.genreList.slice(0, 2).map((genre) => genre.title).join(", ")}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside className="episode-sidebar" aria-label="Daftar episode">
+          <div className="episode-panel__head" style={{ marginBottom: 12 }}>
+            <h2 className="section-title">Daftar Episode</h2>
+            <span className="badge">{episodeList.length} eps</span>
+          </div>
+          {episodeList.length > 0 ? (
+            <div className="episode-list" ref={episodeListRef}>
+              {episodeList.map((episode, i) => {
+                const isActive = episode.episodeId === slug || cleanEpisodeSlug(episode.href) === slug;
+                return (
+                  <Link
+                    key={`${episode.episodeId}-${i}`}
+                    ref={isActive ? activeEpisodeRef : undefined}
+                    href={`/anime/episode/${cleanEpisodeSlug(episode.href)}`}
+                    prefetch={false}
+                    className="episode-row"
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    <span className="episode-row__num">{readEpisodeNumber(episode) ?? "EP"}</span>
+                    <span className="episode-row__copy">
+                      <strong>{episode.title}</strong>
+                      <small>{episode.date || episode.releaseDate || "Siap ditonton"}</small>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <p style={{ fontSize: 12, fontWeight: 600, color: "var(--text-dim)" }}>
+              Daftar episode tidak tersedia.
+            </p>
+          )}
+        </aside>
       </div>
     </div>
   );
