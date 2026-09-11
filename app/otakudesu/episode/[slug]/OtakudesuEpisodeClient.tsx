@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import WatchRecorder from "@/components/WatchRecorder";
 import MobileFullscreenPlayer from "@/components/MobileFullscreenPlayer";
 
@@ -44,10 +45,12 @@ export type EpisodeData = {
 interface OtakudesuEpisodeClientProps {
   initialData: EpisodeData;
   slug: string;
+  poster?: string;
 }
 
-export default function OtakudesuEpisodeClient({ initialData, slug }: OtakudesuEpisodeClientProps) {
+export default function OtakudesuEpisodeClient({ initialData, slug, poster = "" }: OtakudesuEpisodeClientProps) {
   const [data] = useState<EpisodeData>(initialData);
+  const [playStarted, setPlayStarted] = useState(false);
   const [streamingUrl, setStreamingUrl] = useState(initialData.defaultStreamingUrl);
   const [selectedQuality, setSelectedQuality] = useState(initialData.downloadUrl.qualities[initialData.downloadUrl.qualities.length - 1]?.title || "");
   const [activeServer, setActiveServer] = useState("");
@@ -83,6 +86,17 @@ export default function OtakudesuEpisodeClient({ initialData, slug }: OtakudesuE
 
   const currentDownloadData = data.downloadUrl.qualities.find(q => q.title === selectedQuality);
   const animeTitle = data.title.split(" Episode")[0] || data.title;
+
+  const episodeListRef = useRef<HTMLDivElement | null>(null);
+  const activeEpisodeRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Keep the active episode visible inside the sidebar without scrolling the page.
+  useEffect(() => {
+    const container = episodeListRef.current;
+    const active = activeEpisodeRef.current;
+    if (!container || !active) return;
+    container.scrollTop = active.offsetTop - container.clientHeight / 2 + active.clientHeight / 2;
+  }, [slug, data.info.episodeList.length]);
 
   return (
     <div className="min-h-screen animate-fade-in pb-20 font-sans">
@@ -133,18 +147,51 @@ export default function OtakudesuEpisodeClient({ initialData, slug }: OtakudesuE
 
         {/* ── Video Player & Servers ─────────────────── */}
         <div className="space-y-4">
-          <MobileFullscreenPlayer
-            src={streamingUrl}
-            title={data.title}
-            className="rounded-3xl overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/80 bg-black aspect-video relative group/player ring-1 ring-white/10"
-          >
-            {switching && (
-              <div className="absolute inset-0 z-20 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
-                <div className="w-12 h-12 border-4 border-[var(--primary-soft)] border-t-[var(--primary)] rounded-full animate-spin" />
-                <span className="text-[10px] font-black uppercase text-white tracking-[0.4em] animate-pulse">Switching Server...</span>
-              </div>
-            )}
-          </MobileFullscreenPlayer>
+          {playStarted ? (
+            <MobileFullscreenPlayer
+              src={streamingUrl}
+              title={data.title}
+              className="rounded-3xl overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/80 bg-black aspect-video relative group/player ring-1 ring-white/10"
+            >
+              {switching && (
+                <div className="absolute inset-0 z-20 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
+                  <div className="w-12 h-12 border-4 border-[var(--primary-soft)] border-t-[var(--primary)] rounded-full animate-spin" />
+                  <span className="text-[10px] font-black uppercase text-white tracking-[0.4em] animate-pulse">Switching Server...</span>
+                </div>
+              )}
+            </MobileFullscreenPlayer>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlayStarted(true)}
+              aria-label={`Putar ${data.title}`}
+              className="relative block w-full aspect-video overflow-hidden rounded-3xl border border-white/[0.08] shadow-2xl shadow-black/80 bg-[var(--bg-surface)] ring-1 ring-white/10 group cursor-pointer"
+            >
+              {poster && (
+                <Image
+                  src={poster}
+                  alt={data.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-0 bg-[rgba(16,18,23,0.55)]" />
+              <span className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4">
+                <span
+                  className="w-20 h-20 rounded-full flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110"
+                  style={{background: "var(--primary)"}}
+                >
+                  <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l11-6.86a1.04 1.04 0 000-1.76l-11-6.86A1.04 1.04 0 008 5.14z" />
+                  </svg>
+                </span>
+                <span className="text-[11px] font-black uppercase text-white tracking-[0.3em]">Putar Episode</span>
+                <span className="text-[10px] font-bold text-gray-400 tracking-wide">Video dimuat setelah tombol play ditekan — pilih server di bawah jika error</span>
+              </span>
+            </button>
+          )}
 
           <div className="flex flex-col gap-4">
              {/* Server Switcher Grid */}
@@ -164,7 +211,10 @@ export default function OtakudesuEpisodeClient({ initialData, slug }: OtakudesuE
                                     key={server.serverId}
                                     type="button"
                                     disabled={switching}
-                                    onClick={() => fetchServerUrl(server.serverId)}
+                                    onClick={() => {
+                                       setPlayStarted(true);
+                                       void fetchServerUrl(server.serverId);
+                                    }}
                                     className={`px-4 py-2.5 text-[10px] font-black uppercase tracking-tighter rounded-xl transition-all border active:scale-95 ${
                                        activeServer === server.serverId
                                        ? "bg-[var(--primary)] border-[var(--primary)] text-white shadow-xl"
@@ -310,12 +360,13 @@ export default function OtakudesuEpisodeClient({ initialData, slug }: OtakudesuE
                  <h3 className="section-title tracking-[0.2em] before:bg-[var(--primary)]">Daftar Episode</h3>
                  <span className="px-3 py-1 bg-white/5 rounded-xl text-[10px] font-black text-gray-500 border border-white/5">{data.info.episodeList.length} ITEMS</span>
               </div>
-              <div className="space-y-3 max-h-[700px] overflow-y-auto pr-3 no-scrollbar custom-scrollbar">
+              <div ref={episodeListRef} className="relative space-y-3 max-h-[700px] overflow-y-auto pr-3 no-scrollbar custom-scrollbar">
                 {data.info.episodeList.map((ep, i) => {
                    const isActive = ep.episodeId === slug;
                    return (
                     <Link 
                       key={i} 
+                      ref={isActive ? activeEpisodeRef : undefined}
                       href={`/otakudesu/episode/${cleanEpisodeSlug(ep.href)}`} 
                       prefetch={false}
                       className={`group block p-5 rounded-2xl border transition-all active:scale-[0.98] ${
