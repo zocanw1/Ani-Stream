@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ani-stream-chi.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/popular", "/batch", "/search", "/otakudesu", "/otakudesu/completed"];
+  const routes = ["", "/popular", "/batch", "/search", "/otakudesu", "/otakudesu/ongoing", "/otakudesu/completed", "/otakudesu/schedule", "/otakudesu/genres"];
   const now = new Date();
 
   return routes.map((route) => ({

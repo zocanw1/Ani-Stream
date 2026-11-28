@@ -11,8 +11,11 @@ export default function NavbarLinks({ className = "" }: { className?: string }) 
   const items: NavItem[] = isOtakudesu
     ? [
         { href: "/otakudesu", label: "Home", exact: true },
-        { href: "/otakudesu/completed", label: "Completed" },
-        { href: "/otakudesu/anime/unlimited", label: "Daftar Anime" },
+        { href: "/otakudesu/ongoing", label: "Ongoing" },
+        { href: "/otakudesu/completed", label: "Tamat" },
+        { href: "/otakudesu/schedule", label: "Jadwal" },
+        { href: "/otakudesu/genres", label: "Genre" },
+        { href: "/otakudesu/anime/unlimited", label: "Semua" },
       ]
     : [
         { href: "/", label: "Home", exact: true },

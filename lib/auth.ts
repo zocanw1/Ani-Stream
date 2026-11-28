@@ -8,6 +8,9 @@ const SESSION_DAYS = 36500;
 export type CurrentUser = {
   id: string;
   email: string;
+  google_sub?: string | null;
+  name?: string | null;
+  avatar_url?: string | null;
 };
 
 function hashToken(token: string) {
@@ -67,7 +70,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   await ensureDatabase();
   const rows = await getSql()`
-    SELECT users.id, users.email
+    SELECT users.id, users.email, users.google_sub, users.name, users.avatar_url
     FROM sessions
     JOIN users ON users.id = sessions.user_id
     WHERE sessions.token_hash = ${hashToken(token)}
@@ -77,4 +80,60 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   const user = (rows as unknown as CurrentUser[])[0];
   return user ?? null;
+}
+
+
+export type GoogleProfile = {
+  sub: string;
+  email: string;
+  verified: boolean;
+  name?: string;
+  picture?: string;
+};
+
+export async function findUserByGoogleSub(sub: string) {
+  await ensureDatabase();
+  const rows = await getSql()`
+    SELECT id, email, google_sub, name, avatar_url
+    FROM users
+    WHERE google_sub = ${sub}
+    LIMIT 1
+  `;
+  return (rows as unknown as { id: string; email: string; google_sub: string | null; name: string | null; avatar_url: string | null }[])[0] ?? null;
+}
+
+export async function findUserByEmail(email: string) {
+  await ensureDatabase();
+  const rows = await getSql()`
+    SELECT id, email, google_sub, name, avatar_url, password_hash
+    FROM users
+    WHERE email = ${email}
+    LIMIT 1
+  `;
+  return (rows as unknown as { id: string; email: string; google_sub: string | null; name: string | null; avatar_url: string | null; password_hash: string | null }[])[0] ?? null;
+}
+
+export async function createGoogleUser(profile: GoogleProfile) {
+  await ensureDatabase();
+  const sql = getSql();
+  const id = randomUUID();
+  const rows = await sql`
+    INSERT INTO users (id, email, password_hash, google_sub, google_email, name, avatar_url)
+    VALUES (${id}, ${profile.email}, NULL, ${profile.sub}, ${profile.email}, ${profile.name ?? null}, ${profile.picture ?? null})
+    RETURNING id, email, google_sub, name, avatar_url
+  `;
+  const user = (rows as unknown as { id: string; email: string; google_sub: string | null; name: string | null; avatar_url: string | null }[])[0];
+  return user;
+}
+
+export async function linkGoogleToUser(userId: string, profile: GoogleProfile) {
+  await ensureDatabase();
+  await getSql()`
+    UPDATE users
+    SET google_sub = ${profile.sub},
+        google_email = ${profile.email},
+        name = COALESCE(${profile.name ?? null}, name),
+        avatar_url = COALESCE(${profile.picture ?? null}, avatar_url)
+    WHERE id = ${userId}
+  `;
 }

@@ -29,10 +29,21 @@ export async function ensureDatabase() {
         CREATE TABLE IF NOT EXISTS users (
           id TEXT PRIMARY KEY,
           email TEXT NOT NULL UNIQUE,
-          password_hash TEXT NOT NULL,
+          password_hash TEXT,
+          google_sub TEXT,
+          google_email TEXT,
+          name TEXT,
+          avatar_url TEXT,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+
+      await sql`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_email TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT`;
+      await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub_unique ON users(google_sub) WHERE google_sub IS NOT NULL`;
 
       await sql`
         CREATE TABLE IF NOT EXISTS sessions (

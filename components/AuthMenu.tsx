@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Clock3, LogIn, LogOut, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-type User = { id: string; email: string };
+type User = { id: string; email: string; google_sub?: string | null; name?: string | null; avatar_url?: string | null };
 
 export default function AuthMenu({ className = "" }: { className?: string }) {
   const router = useRouter();
@@ -79,6 +79,15 @@ export default function AuthMenu({ className = "" }: { className?: string }) {
               <Link href="/history" prefetch={false} onClick={() => setOpen(false)} role="menuitem"><Clock3 size={17} /> History Anime</Link>
               <Link href="/history/episodes" prefetch={false} onClick={() => setOpen(false)} role="menuitem"><Clock3 size={17} /> History Episode</Link>
             </>
+          )}
+          {user.google_sub ? (
+            <form action="/api/auth/google/unlink" method="POST" className="account-popover__form">
+              <button type="submit" role="menuitem">Lepas Google</button>
+            </form>
+          ) : (
+            <Link href={`/api/auth/google/link?next=${encodeURIComponent(pathname || "/")}`} prefetch={false} role="menuitem">
+              Hubungkan Google
+            </Link>
           )}
           <button type="button" onClick={logout} role="menuitem"><LogOut size={17} /> Keluar</button>
         </div>

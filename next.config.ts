@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.sankavollerei.web.id",
+  "connect-src 'self' https://www.sankavollerei.web.id https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com",
   "frame-src https:",
   "media-src 'self' blob: https:",
   "object-src 'none'",

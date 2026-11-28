@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock3, Flame, Home, Layers3, Search } from "lucide-react";
+import { CalendarDays, Clock3, Flame, Home, ListVideo, Search, Layers3 } from "lucide-react";
 
-const items = [
+type DockItem = { href: string; label: string; icon: typeof Home; exact?: boolean };
+
+const defaultItems: DockItem[] = [
   { href: "/", label: "Home", icon: Home, exact: true },
   { href: "/popular", label: "Populer", icon: Flame },
   { href: "/search", label: "Cari", icon: Search },
@@ -12,8 +14,17 @@ const items = [
   { href: "/history", label: "History", icon: Clock3 },
 ];
 
+const otakudesuItems: DockItem[] = [
+  { href: "/otakudesu", label: "Home", icon: Home, exact: true },
+  { href: "/otakudesu/ongoing", label: "Ongoing", icon: Flame },
+  { href: "/otakudesu/completed", label: "Tamat", icon: ListVideo },
+  { href: "/otakudesu/schedule", label: "Jadwal", icon: CalendarDays },
+  { href: "/history", label: "History", icon: Clock3 },
+];
+
 export default function MobileDock() {
   const pathname = usePathname();
+  const items = pathname.startsWith("/otakudesu") ? otakudesuItems : defaultItems;
 
   return (
     <nav className="mobile-dock md:hidden" aria-label="Navigasi mobile">
