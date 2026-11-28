@@ -26,8 +26,8 @@ export default function ProfileEditor() {
   const [username, setUsername] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
-  const [bannerUrl, setBannerUrl] = useState("");
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -40,8 +40,6 @@ export default function ProfileEditor() {
         setUsername(p.username ?? "");
         setDisplayName(p.display_name ?? "");
         setBio(p.bio ?? "");
-        setAvatarUrl(p.avatar_url ?? "");
-        setBannerUrl(p.banner_url ?? "");
         setLoading(false);
       })
       .catch(() => active && setLoading(false));
@@ -53,15 +51,24 @@ export default function ProfileEditor() {
     setSaving(true);
     setError("");
     setOk("");
+
+    const formData = new FormData();
+    formData.append("username", username);
+    formData.append("displayName", displayName);
+    formData.append("bio", bio);
+    if (avatarFile) formData.append("avatar", avatarFile);
+    if (bannerFile) formData.append("banner", bannerFile);
+
     const res = await fetch("/api/profile", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, displayName, bio, avatarUrl, bannerUrl }),
+      body: formData,
     });
     const json = await res.json().catch(() => ({}));
     setSaving(false);
     if (!res.ok) return setError(json.error || "Gagal menyimpan.");
     setOk("Profil tersimpan.");
+    setAvatarFile(null);
+    setBannerFile(null);
     router.refresh();
   }
 
@@ -76,6 +83,9 @@ export default function ProfileEditor() {
     );
   }
 
+  const avatarUrl = profile?.avatar_url ?? null;
+  const bannerUrl = profile?.banner_url ?? null;
+
   return (
     <div className="space-y-6">
       {/* Banner */}
@@ -84,9 +94,6 @@ export default function ProfileEditor() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={bannerUrl} alt="banner" className="h-full w-full object-cover" />
         ) : null}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition hover:opacity-100">
-          <span className="text-xs font-bold text-white">Banner URL di bawah</span>
-        </div>
       </div>
 
       {/* Avatar + info */}
@@ -113,22 +120,24 @@ export default function ProfileEditor() {
       {/* Form */}
       <form onSubmit={handleSave} className="space-y-5 rounded-lg border border-white/10 p-5" style={{ background: "var(--bg-deep)" }}>
         <label className="block">
-          <span className="text-[10px] font-black uppercase text-neutral-400">URL Foto Profil</span>
+          <span className="text-[10px] font-black uppercase text-neutral-400">Foto Profil (pilih dari device, max 2MB)</span>
           <input
-            value={avatarUrl}
-            onChange={(e) => setAvatarUrl(e.target.value)}
-            placeholder="https://..."
-            className="mt-2 w-full rounded-md border border-white/10 bg-black/35 px-4 py-3 text-sm font-bold text-white outline-none focus:border-white/35"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={(e) => setAvatarFile(e.target.files?.[0] ?? null)}
+            className="mt-2 w-full rounded-md border border-white/10 bg-black/35 px-4 py-3 text-sm font-bold text-white outline-none file:mr-3 file:rounded file:border-0 file:bg-white/10 file:px-3 file:py-1 file:text-xs file:font-bold file:text-white focus:border-white/35"
           />
+          {avatarFile ? <p className="mt-1 text-xs text-neutral-500">{avatarFile.name} ({(avatarFile.size / 1024).toFixed(0)} KB)</p> : null}
         </label>
         <label className="block">
-          <span className="text-[10px] font-black uppercase text-neutral-400">URL Banner</span>
+          <span className="text-[10px] font-black uppercase text-neutral-400">Banner (pilih dari device, max 2MB)</span>
           <input
-            value={bannerUrl}
-            onChange={(e) => setBannerUrl(e.target.value)}
-            placeholder="https://..."
-            className="mt-2 w-full rounded-md border border-white/10 bg-black/35 px-4 py-3 text-sm font-bold text-white outline-none focus:border-white/35"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={(e) => setBannerFile(e.target.files?.[0] ?? null)}
+            className="mt-2 w-full rounded-md border border-white/10 bg-black/35 px-4 py-3 text-sm font-bold text-white outline-none file:mr-3 file:rounded file:border-0 file:bg-white/10 file:px-3 file:py-1 file:text-xs file:font-bold file:text-white focus:border-white/35"
           />
+          {bannerFile ? <p className="mt-1 text-xs text-neutral-500">{bannerFile.name} ({(bannerFile.size / 1024).toFixed(0)} KB)</p> : null}
         </label>
         <label className="block">
           <span className="text-[10px] font-black uppercase text-neutral-400">Username</span>
