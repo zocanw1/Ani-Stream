@@ -203,12 +203,12 @@ export default function ProfileEditor() {
               </button>
             </form>
           ) : (
-            <Link
+            <a
               href="/api/auth/google/link?next=/profile"
               className="text-xs font-bold text-blue-400 hover:text-blue-300"
             >
               Hubungkan
-            </Link>
+            </a>
           )}
         </div>
       </div>
