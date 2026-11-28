@@ -34,7 +34,11 @@ export async function ensureDatabase() {
           google_email TEXT,
           name TEXT,
           avatar_url TEXT,
-          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          username TEXT,
+          display_name TEXT,
+          bio TEXT,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
 
@@ -44,6 +48,12 @@ export async function ensureDatabase() {
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT`;
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT`;
       await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub_unique ON users(google_sub) WHERE google_sub IS NOT NULL`;
+
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS display_name TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`;
+      await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower_unique ON users (LOWER(username)) WHERE username IS NOT NULL`;
 
       await sql`
         CREATE TABLE IF NOT EXISTS sessions (
