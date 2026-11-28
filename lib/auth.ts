@@ -11,9 +11,6 @@ export type CurrentUser = {
   google_sub?: string | null;
   name?: string | null;
   avatar_url?: string | null;
-  username?: string | null;
-  display_name?: string | null;
-  bio?: string | null;
 };
 
 function hashToken(token: string) {
@@ -73,8 +70,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   await ensureDatabase();
   const rows = await getSql()`
-    SELECT users.id, users.email, users.google_sub, users.name, users.avatar_url,
-           users.username, users.display_name, users.bio
+    SELECT users.id, users.email, users.google_sub, users.name, users.avatar_url
     FROM sessions
     JOIN users ON users.id = sessions.user_id
     WHERE sessions.token_hash = ${hashToken(token)}
