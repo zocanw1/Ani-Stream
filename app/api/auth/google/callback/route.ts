@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 
   if (!code || !state || !storedState || state !== storedState) {
     return NextResponse.redirect(
-      new URL("/login?auth=error", process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      "/login?auth=error",
     );
   }
 
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
 
   if (!clientId || !clientSecret || !redirectUri) {
     return NextResponse.redirect(
-      new URL("/login?auth=error", process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      "/login?auth=error",
     );
   }
 
@@ -67,7 +67,7 @@ export async function GET(request: Request) {
   const tokenData = (await tokenResponse.json()) as GoogleTokenResponse;
   if (!tokenResponse.ok || !tokenData.access_token) {
     return NextResponse.redirect(
-      new URL("/login?auth=error", process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      "/login?auth=error",
     );
   }
 
@@ -78,7 +78,7 @@ export async function GET(request: Request) {
   const user = (await userResponse.json()) as GoogleUserInfo;
   if (!userResponse.ok || !user.sub || !user.email || !user.email_verified) {
     return NextResponse.redirect(
-      new URL("/login?auth=error", process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      "/login?auth=error",
     );
   }
 
@@ -94,12 +94,12 @@ export async function GET(request: Request) {
     const currentUser = await getCurrentUser();
     if (!currentUser) {
       return NextResponse.redirect(
-        new URL("/login", process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+        "/login",
       );
     }
     await linkGoogleToUser(currentUser.id, profile);
     return NextResponse.redirect(
-      new URL(`${nextPath}?google=linked`, process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      `${nextPath}?google=linked`,
     );
   }
 
@@ -116,6 +116,6 @@ export async function GET(request: Request) {
 
   await createSession(dbUser.id);
   return NextResponse.redirect(
-    new URL(nextPath, process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    nextPath,
   );
 }
