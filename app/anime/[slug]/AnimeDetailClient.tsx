@@ -152,7 +152,7 @@ export default function AnimeDetailClient({ data, slug }: AnimeDetailClientProps
             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
               <span className={`badge ${statusClass} font-black uppercase tracking-widest text-[10px]`}>{data.status}</span>
               <span className="badge uppercase font-black tracking-widest text-[10px]" style={{background: "rgba(255,255,255,0.05)", borderColor: "var(--border)"}}>{data.type}</span>
-              <span className="badge font-black tracking-widest text-[10px]" style={{background: "rgba(251,191,36,0.1)", color: "var(--gold)", borderColor: "rgba(251,191,36,0.2)"}}>⭐ {data.score.value}</span>
+              <span className="badge font-black tracking-widest text-[10px]" style={{background: "rgba(251,191,36,0.1)", color: "var(--gold)", borderColor: "rgba(251,191,36,0.2)"}}>{data.score.value}</span>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 text-sm">

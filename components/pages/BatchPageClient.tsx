@@ -131,7 +131,7 @@ export default function BatchPageClient({ initialData }: { initialData: BatchRes
         
         {error && (
           <div className="glass rounded-xl p-12 border-red-500/20 text-center animate-fade-in">
-            <p className="text-red-400 font-medium text-lg">⚠️ Gagal memuat koleksi batch.</p>
+            <p className="text-red-400 font-medium text-lg">Gagal memuat koleksi batch.</p>
             <p className="text-sm text-gray-500 mt-2 mb-6">{error}</p>
             <button onClick={() => fetchBatchData(page)} className="btn-primary">Coba Lagi</button>
           </div>
@@ -159,7 +159,7 @@ export default function BatchPageClient({ initialData }: { initialData: BatchRes
                     </div>
                     {anime.score && anime.score !== "0" && (
                       <div className="absolute top-2 right-2 rounded px-1.5 py-0.5 z-10 shadow-lg" style={{background: "var(--gold)"}}>
-                        <span className="text-[10px] font-black text-[#221b00]">⭐ {anime.score}</span>
+                        <span className="text-[10px] font-black text-[#221b00]">{anime.score}</span>
                       </div>
                     )}
                     <div className="absolute inset-x-0 bottom-0 p-3 pt-12 bg-[rgba(16,18,23,0.72)] z-10">

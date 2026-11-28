@@ -120,7 +120,7 @@ function SearchContent({
 
       {error && (
         <div className="glass rounded-xl p-8 border-red-500/20 text-center">
-          <p className="text-red-400 font-medium">⚠️ {error}</p>
+          <p className="text-red-400 font-medium">{error}</p>
           <button onClick={() => window.location.reload()} className="btn-primary mt-4">Coba Lagi</button>
         </div>
       )}
@@ -133,7 +133,7 @@ function SearchContent({
                 <Image src={anime.poster} alt={anime.title} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 {anime.score && anime.score !== "0" && anime.score !== "?" && (
                   <div className="absolute top-2 right-2 bg-[var(--bg-elevated)] rounded-md px-1.5 py-0.5 flex items-center gap-1 border border-white/10 z-10" style={{borderColor: "rgba(251,191,36,0.3)"}}>
-                    <span className="text-[10px]">⭐</span>
+                    <span className="text-[10px]"></span>
                     <span className="text-[10px] font-bold" style={{color: "var(--gold)"}}>{anime.score}</span>
                   </div>
                 )}

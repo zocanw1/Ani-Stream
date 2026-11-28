@@ -150,7 +150,7 @@ export default function OtakudesuDetailClient({ data }: OtakudesuDetailClientPro
             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
               <span className={`badge ${statusClass} font-black uppercase tracking-widest text-[10px]`}>{data.status}</span>
               <span className="badge bg-white/5 border-white/10 uppercase font-black tracking-widest text-[10px]">{data.type}</span>
-              <span className="badge bg-yellow-500/10 text-yellow-400 border-yellow-500/20 font-black tracking-widest text-[10px]">⭐ {data.score}</span>
+              <span className="badge bg-yellow-500/10 text-yellow-400 border-yellow-500/20 font-black tracking-widest text-[10px]">{data.score}</span>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
