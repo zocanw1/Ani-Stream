@@ -12,12 +12,20 @@ export async function GET() {
     `/api/anime-profile?user_id=${encodeURIComponent(user.id)}`,
   );
 
+  const prof = (data?.profile && typeof data.profile === "object" ? (data.profile as Record<string, unknown>) : {}) as Record<string, unknown>;
+  if (typeof prof.avatar_url === "string" && prof.avatar_url.startsWith("data:")) {
+    prof.avatar_url = `https://star-stella.my.id/api/anime-profile/image/${user.id}/avatar`;
+  }
+  if (typeof prof.banner_url === "string" && prof.banner_url.startsWith("data:")) {
+    prof.banner_url = `https://star-stella.my.id/api/anime-profile/image/${user.id}/banner`;
+  }
+
   return NextResponse.json({
     user: {
       id: user.id,
       email: user.email,
       google_sub: user.google_sub ?? null,
-      ...(data?.profile && typeof data.profile === "object" ? (data.profile as Record<string, unknown>) : {}),
+      ...prof,
     },
     degraded: !hasStarStella() || !data,
   });
