@@ -66,6 +66,7 @@ export default function ProfileEditor() {
     const json = await res.json().catch(() => ({}));
     setSaving(false);
     if (!res.ok) return setError(json.error || "Gagal menyimpan.");
+    if (json.profile) setProfile(json.profile as Profile);
     setOk("Profil tersimpan.");
     setAvatarFile(null);
     setBannerFile(null);
