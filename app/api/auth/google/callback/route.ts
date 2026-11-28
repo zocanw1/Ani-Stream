@@ -27,6 +27,7 @@ type GoogleUserInfo = {
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || url.origin;
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
   const cookieStore = await cookies();
@@ -34,9 +35,7 @@ export async function GET(request: Request) {
   const [storedState, nextPathRaw, mode] = (stored || "").split("|");
 
   if (!code || !state || !storedState || state !== storedState) {
-    return NextResponse.redirect(
-      "/login?auth=error",
-    );
+    return NextResponse.redirect(new URL("/login?auth=error", baseUrl));
   }
 
   cookieStore.delete("anistream_oauth_state");
@@ -47,9 +46,7 @@ export async function GET(request: Request) {
   const redirectUri = process.env.GOOGLE_REDIRECT_URI;
 
   if (!clientId || !clientSecret || !redirectUri) {
-    return NextResponse.redirect(
-      "/login?auth=error",
-    );
+    return NextResponse.redirect(new URL("/login?auth=error", baseUrl));
   }
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
@@ -66,9 +63,7 @@ export async function GET(request: Request) {
 
   const tokenData = (await tokenResponse.json()) as GoogleTokenResponse;
   if (!tokenResponse.ok || !tokenData.access_token) {
-    return NextResponse.redirect(
-      "/login?auth=error",
-    );
+    return NextResponse.redirect(new URL("/login?auth=error", baseUrl));
   }
 
   const userResponse = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
@@ -77,9 +72,7 @@ export async function GET(request: Request) {
 
   const user = (await userResponse.json()) as GoogleUserInfo;
   if (!userResponse.ok || !user.sub || !user.email || !user.email_verified) {
-    return NextResponse.redirect(
-      "/login?auth=error",
-    );
+    return NextResponse.redirect(new URL("/login?auth=error", baseUrl));
   }
 
   const profile = {
@@ -93,14 +86,10 @@ export async function GET(request: Request) {
   if (mode === "link") {
     const currentUser = await getCurrentUser();
     if (!currentUser) {
-      return NextResponse.redirect(
-        "/login",
-      );
+      return NextResponse.redirect(new URL("/login", baseUrl));
     }
     await linkGoogleToUser(currentUser.id, profile);
-    return NextResponse.redirect(
-      `${nextPath}?google=linked`,
-    );
+    return NextResponse.redirect(new URL(`${nextPath}?google=linked`, baseUrl));
   }
 
   let dbUser = await findUserByGoogleSub(profile.sub);
@@ -115,7 +104,5 @@ export async function GET(request: Request) {
   }
 
   await createSession(dbUser.id);
-  return NextResponse.redirect(
-    nextPath,
-  );
+  return NextResponse.redirect(new URL(nextPath, baseUrl));
 }
