@@ -97,6 +97,35 @@ export default function ProfileEditor() {
         ) : null}
       </div>
 
+      {/* Banner */}
+      <div className="relative h-40 w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-pink-500/20 to-purple-500/20">
+        {bannerUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={bannerUrl} alt="banner" className="h-full w-full object-cover" />
+        ) : null}
+      </div>
+
+      {/* Avatar + info */}
+      <div className="flex gap-4 pt-2 px-4">
+        <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-[var(--bg-surface)] bg-white/5 shadow-lg">
+          {avatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={avatarUrl} alt="avatar" className="h-full w-full object-cover" />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-3xl font-black text-neutral-500">
+              {(profile?.display_name || profile?.username || "?").charAt(0).toUpperCase()}
+            </div>
+          )}
+        </div>
+        <div className="pb-2">
+          <p className="text-lg font-black">{profile?.display_name || profile?.username || "AniStream User"}</p>
+          <p className="text-xs font-bold text-neutral-400">@{profile?.username || "username"}</p>
+          <p className="mt-1 text-xs font-bold text-neutral-500">
+            Level {profile?.level ?? 1} · {profile?.anime_count ?? 0} anime selesai
+          </p>
+        </div>
+      </div>
+
       {/* Avatar + info */}
       <div className="flex gap-4 pt-2 px-4">
         <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-[var(--bg-surface)] bg-white/5 shadow-lg">
