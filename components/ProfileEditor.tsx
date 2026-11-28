@@ -98,7 +98,7 @@ export default function ProfileEditor() {
       </div>
 
       {/* Avatar + info */}
-      <div className="flex gap-4 -mt-12 px-4">
+      <div className="flex gap-4 pt-2 px-4">
         <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-[var(--bg-surface)] bg-white/5 shadow-lg">
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
