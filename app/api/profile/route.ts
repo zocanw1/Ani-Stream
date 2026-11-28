@@ -27,11 +27,18 @@ export async function PATCH(request: Request) {
   if (!user) return NextResponse.json({ error: "Belum login." }, { status: 401 });
 
   const body = await request.json().catch(() => null);
+  const payload: Record<string, unknown> = { user_id: user.id };
+  if (body?.username !== undefined) payload.username = body.username;
+  if (body?.displayName !== undefined) payload.display_name = body.displayName;
+  if (body?.bio !== undefined) payload.bio = body.bio;
+  if (body?.avatarUrl !== undefined) payload.avatar_url = body.avatarUrl;
+  if (body?.bannerUrl !== undefined) payload.banner_url = body.bannerUrl;
+
   const data = await starStellaFetch<{ profile?: unknown; error?: string }>(
     "/api/anime-profile",
     {
       method: "PATCH",
-      body: JSON.stringify({ user_id: user.id, ...body }),
+      body: JSON.stringify(payload),
     },
   );
 
