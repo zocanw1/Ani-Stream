@@ -16,6 +16,7 @@ export async function GET() {
     user: {
       id: user.id,
       email: user.email,
+      google_sub: user.google_sub ?? null,
       ...(data?.profile && typeof data.profile === "object" ? (data.profile as Record<string, unknown>) : {}),
     },
     degraded: !hasStarStella() || !data,

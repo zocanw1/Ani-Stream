@@ -63,7 +63,7 @@ export default function AuthMenu({ className = "" }: { className?: string }) {
     <div ref={menuRef} className={`account-menu ${className}`}>
       <button type="button" className="account-menu__trigger" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-haspopup="menu">
         <span className="account-avatar"><UserRound size={17} /></span>
-        <span className="hidden lg:block">{user.email.split("@")[0]}</span>
+        <Link href="/profile" prefetch={false} className="hidden lg:block hover:underline" onClick={() => setOpen(false)}>{user.email.split("@")[0]}</Link>
       </button>
 
       {open && (
@@ -72,6 +72,7 @@ export default function AuthMenu({ className = "" }: { className?: string }) {
             <span>Login sebagai</span>
             <strong>{user.email}</strong>
           </div>
+          <Link href="/profile" prefetch={false} onClick={() => setOpen(false)} role="menuitem"><UserRound size={17} /> Profil</Link>
           {!databaseConfigured ? (
             <p className="account-popover__notice">Database belum aktif. Atur DATABASE_URL untuk mengaktifkan history.</p>
           ) : (
