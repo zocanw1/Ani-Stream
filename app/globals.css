@@ -294,7 +294,11 @@ img {
   z-index: 100;
   background: var(--bg-inset);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
+
+/* ---------- Header / Navbar ---------- */
 
 .site-header__inner {
   display: flex;
