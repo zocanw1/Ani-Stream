@@ -5,37 +5,39 @@
    Palet solid gelap navy, aksen indigo. Tanpa gradient.
    ============================================================ */
 
-:root {
-  /* Permukaan */
-  --bg-deep: #0a0e1a;
-  --bg-surface: #101625;
-  --bg-elevated: #182036;
-  --bg-inset: #0d1220;
-  --border: #1f2a44;
-  --border-strong: #2a3760;
+::root {
+  /* Permukaan — palet solid PRD AniStream 2.0 */
+  --bg-deep: #090D17;
+  --bg-surface: #111827;
+  --bg-elevated: #192235;
+  --border: #273248;
 
   /* Teks */
-  --text-primary: #eef1f8;
-  --text-secondary: #9aa5bd;
-  --text-dim: #66718c;
+  --text-primary: #E8EAF2;
+  --text-secondary: #929BB0;
 
-  /* Warna aksen (semua solid) */
-  --primary: #5e51e0;
-  --primary-hover: #6d61e8;
-  --primary-soft: #221f4d;
-  --secondary: #2fbf9b;
-  --accent: #e8622c;
-  --gold: #f0b429;
-  --danger: #e5484d;
+  /* Warna aksen (solid) */
+  --primary: #7257F5;
+  --primary-hover: #957FFF;
 
   /* Bentuk */
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 14px;
-  --shadow-card: 0 6px 20px rgba(2, 6, 18, 0.5);
+  /* Kompatibilitas token lama (disamakan ke palet solid PRD) */
+  --bg-inset: #111827;
+  --border-strong: #273248;
+  --text-dim: #929BB0;
+  --secondary: #929BB0;
+  --accent: #7257F5;
+  --gold: #E8EAF2;
+  --danger: #EF4444;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.4);
+  --primary-soft: #192235;
+
 
   --font-display: var(--font-geist-sans, sans-serif);
-  --font-body: var(--font-nunito, sans-serif);
+  --font-body: var(--font-geist-sans, sans-serif);
 }
 
 * {
@@ -1170,6 +1172,19 @@ img {
   border-top: 1px solid var(--border);
   background: var(--bg-inset);
 }
+.site-footer__nav {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+ }
+.site-footer__nav a {
+  color: var(--text-secondary);
+ }
+.site-footer__nav a:hover {
+  color: var(--text-primary);
+ }
 .site-footer__inner {
   display: flex;
   align-items: center;
@@ -1661,6 +1676,17 @@ body.mobile-video-fullscreen-open {
     display: none;
   }
 }
+@media (max-width: 1024px) and (min-width: 768px) {
+  .anime-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .compact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 900px) {
   .home-columns {
@@ -1686,11 +1712,193 @@ body.mobile-video-fullscreen-open {
     text-align: center;
   }
   .update-grid,
-  .catalog-panel__grid {
+  .catalog-panel__grid,
+  .anime-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 12px;
   }
+  .compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
 }
+/* ---------- Featured Anime (compact panel, no big banner) ---------- */
+
+.featured-panel {
+  margin-bottom: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.featured-inner {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+}
+
+.featured-inner__poster {
+  position: relative;
+  width: 120px;
+  height: 180px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.featured-inner__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-inner__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.featured-inner__title {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.featured-inner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.featured-inner__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.featured-inner__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.featured-inner__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* ---------- Home grid layout ---------- */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.home-main {
+  min-width: 0;
+}
+
+.home-sidebar {
+  min-width: 0;
+}
+
+.home-section {
+  margin-bottom: 24px;
+}
+
+.home-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* ---------- Anime grids ---------- */
+
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.compact-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compact-skeleton {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.anime-card.compact {
+  gap: 8px;
+}
+
+.anime-card.compact .poster-card {
+  aspect-ratio: 2 / 3;
+  height: auto;
+}
+
+.anime-card.compact .anime-card__title {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.anime-card.compact .anime-card__meta {
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.anime-card.compact .anime-card__meta > span {
+  white-space: nowrap;
+}
+
+.anime-card.compact .anime-card__play {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.anime-card.compact:hover .anime-card__play {
+  opacity: 1;
+}
+
+/* ---------- Existing card overrides for consistency ---------- */
+
+.anime-card__meta > span {
+  white-space: nowrap;
+}
+
 
 
 

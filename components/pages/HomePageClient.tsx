@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Clock3, Flame, Play, Star } from "lucide-react";
 
-import AnimeCard from "@/components/common/AnimeCard";
 import ContinueWatchingShelf from "@/components/ContinueWatchingShelf";
 
 const DAY_NAMES_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -81,37 +80,89 @@ function SectionHeading({ icon: Icon, title, description, href, linkLabel }: {
     <div className="catalog-heading">
       <div>
         <span className="catalog-heading__icon"><Icon size={17} /></span>
-        <div><h2>{title}</h2>{description && <p>{description}</p>}</div>
+        <div>
+          <h2>{title}</h2>
+          {description && <p>{description}</p>}
+        </div>
       </div>
       {href && <Link href={href} prefetch={false}>{linkLabel ?? "Lihat Semua"} <ChevronRight size={15} /></Link>}
     </div>
   );
 }
 
-function UpdateCard({ anime }: { anime: SamehadakuAnime }) {
+/* ---------- Featured Anime (compact, replaces big hero banner) ---------- */
+
+function FeaturedAnime({ anime }: { anime: SamehadakuAnime }) {
   const detailHref = `/anime/${cleanSlug(anime.href)}`;
   return (
-    <article className="update-card">
-      <Link href={detailHref} prefetch={false} className="update-card__media" aria-label={`Buka ${anime.title}`}>
-        <Image src={anime.poster} alt="" fill sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 20vw" className="object-cover" />
+    <section className="featured-panel" aria-labelledby="featured-title">
+      <div className="featured-inner">
+        <span className="featured-inner__poster">
+          <Image
+            src={anime.poster}
+            alt={anime.title}
+            fill
+            sizes="(max-width: 768px) 120px, 140px"
+            className="object-cover"
+            loading="eager"
+          />
+        </span>
+        <div className="featured-inner__info">
+          <h2 id="featured-title" className="featured-inner__title">{anime.title}</h2>
+          <div className="featured-inner__meta">
+            <span className="featured-inner__badge">{anime.status}</span>
+            <span className="featured-inner__badge">{anime.type}</span>
+            <span className="featured-inner__badge">{anime.episodes ? `Eps ${anime.episodes}` : "-"}</span>
+          </div>
+          <p className="featured-inner__desc">{anime.releasedOn ? `Rilis: ${anime.releasedOn}` : "Tersedia untuk ditonton"}</p>
+          <div className="featured-inner__actions">
+            <Link href={detailHref} prefetch={false} className="btn-primary">
+              <Play size={15} fill="#fff" /> Tonton
+            </Link>
+            <Link href={detailHref} prefetch={false} className="btn-secondary">
+              Detail
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Compact anime card used across grids ---------- */
+
+function CompactCard({ anime }: { anime: SamehadakuAnime }) {
+  const detailHref = `/anime/${cleanSlug(anime.href)}`;
+  return (
+    <article className="anime-card compact">
+      <Link href={detailHref} prefetch={false} className="poster-card" aria-label={`Buka ${anime.title}`}>
+        <Image
+          src={anime.poster}
+          alt={anime.title}
+          fill
+          sizes="(max-width: 768px) 44vw, (max-width: 1024px) 20vw, 14vw"
+          className="object-cover"
+          loading="lazy"
+        />
         {anime.episodes && (
-          <span className="anime-badge anime-badge--accent" style={{ position: "absolute", top: 8, left: 8, zIndex: 2 }}>
+          <span className="anime-badge anime-badge--accent" style={{ position: "absolute", top: 6, left: 6, zIndex: 2 }}>
             Eps {anime.episodes}
           </span>
         )}
-        <span className="anime-card__play" aria-hidden="true"><Play size={19} fill="currentColor" /></span>
+        <span className="anime-card__play" aria-hidden="true"><Play size={16} fill="currentColor" /></span>
       </Link>
-      <Link href={detailHref} prefetch={false} className="update-card__title">{anime.title}</Link>
-      <div className="update-card__chapters">
-        <Link href={detailHref} prefetch={false} className="chapter-row">
-          <span>{anime.episodes ? `Eps ${anime.episodes}` : anime.type || "Episode"}</span>
-          <small>{anime.releasedOn || "Baru dirilis"}</small>
-        </Link>
+      <Link href={detailHref} prefetch={false} className="anime-card__title">{anime.title}</Link>
+      <div className="anime-card__meta">
+        <span>{anime.status}</span>
+        {anime.score && scoreValue(anime.score) !== "0" && scoreValue(anime.score) !== "?" && (
+          <>
+            <Star size={10} fill="currentColor" /> <span>{scoreValue(anime.score)}</span>
+          </>
+        )}
       </div>
     </article>
   );
 }
-
 
 export default function HomePageClient({ initialData, initialError = null }: {
   initialData: HomePageInitialData | null;
@@ -157,38 +208,72 @@ export default function HomePageClient({ initialData, initialError = null }: {
     return data?.scheduleData.find((entry) => entry.day === activeDay)?.animeList ?? [];
   }, [activeDay, data?.scheduleData]);
 
+  const featured = useMemo(() => data?.homeData.top10.animeList[0] ?? data?.homeData.recent.animeList[0], [data]);
+  const trending = useMemo(() => data?.homeData.top10.animeList.slice(1, 12) ?? [], [data]);
+  const recentlyAdded = useMemo(() => data?.homeData.recent.animeList.slice(0, 12) ?? [], [data]);
+  const completed = useMemo(() => data?.homeData.movie.animeList.slice(0, 12) ?? [], [data]);
+
   return (
     <div>
       <ContinueWatchingShelf />
 
       {error && (
-        <div className="state-panel state-panel--error" role="alert" style={{ marginBottom: 24 }}>
+        <div className="state-panel state-panel--error" role="alert" style={{ marginBottom: 20 }}>
           <div><strong>Data anime belum dapat dimuat.</strong><span>{error}</span></div>
           <button type="button" onClick={() => window.location.reload()}>Muat Ulang</button>
         </div>
       )}
 
-      <div className="home-columns">
-        {/* ── Kolom utama: episode terbaru + jadwal + katalog ── */}
-        <div>
-          <section className="home-section" aria-labelledby="latest-title">
-            <SectionHeading icon={Clock3} title="Episode Terbaru" description="Rilisan paling baru dari Samehadaku" />
-            {loading ? (
-              <div className="update-grid" aria-hidden="true">
-                {Array.from({ length: 8 }).map((_, index) => (
-                  <div key={index} className="skeleton" style={{ aspectRatio: "2 / 3", borderRadius: 10 }} />
-                ))}
+      {/* Featured Anime (compact panel, no big banner) */}
+      {featured && !loading ? (
+        <FeaturedAnime anime={featured} />
+      ) : (
+        <section className="featured-panel" aria-labelledby="featured-title" style={{ minHeight: 160 }}>
+          <div className="featured-inner" style={{ gridTemplateColumns: "140px 1fr" }}>
+            <span className="featured-inner__poster">
+              <div className="skeleton" style={{ width: 120, height: 180 }} />
+            </span>
+            <div className="featured-inner__info">
+              <h2 id="featured-title" className="featured-inner__title">
+                <span className="skeleton" style={{ width: "40%", height: 22 }} />
+              </h2>
+              <div className="featured-inner__meta">
+                <span className="skeleton" style={{ width: "30%", height: 14 }} />
+                <span className="skeleton" style={{ width: "20%", height: 14 }} />
+                <span className="skeleton" style={{ width: "25%", height: 14 }} />
               </div>
-            ) : (
-              <div className="update-grid">
-                {data?.homeData.recent.animeList.slice(0, 8).map((anime) => (
-                  <UpdateCard key={anime.animeId} anime={anime} />
-                ))}
+              <p className="featured-inner__desc">
+                <span className="skeleton" style={{ width: "60%", height: 16 }} />
+              </p>
+              <div className="featured-inner__actions">
+                <span className="skeleton" style={{ width: 120, height: 38, borderRadius: 8 }} />
+                <span className="skeleton" style={{ width: 80, height: 38, borderRadius: 8 }} />
               </div>
-            )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="home-grid">
+        {/* Main column */}
+        <main className="home-main">
+
+          {/* Trending */}
+          <section className="home-section" aria-labelledby="trending-title">
+            <SectionHeading icon={Flame} title="Trending Anime" description="Judul yang banyak ditonton" href="/popular" linkLabel="Lihat Semua" />
+            <div className="anime-grid">
+              {loading ? (
+                Array.from({ length: 10 }).map((_, i) => <div key={i} className="skeleton compact-skeleton" />)
+              ) : trending.length ? (
+                trending.map((anime) => <CompactCard key={anime.animeId} anime={anime} />)
+              ) : (
+                <p className="home-empty">Tidak ada data trending.</p>
+              )}
+            </div>
           </section>
 
-          <section id="jadwal-rilis" className="schedule-panel" aria-labelledby="schedule-title">
+          {/* Jadwal Rilis */}
+          <section id="jadwal-rilis" className="home-section schedule-panel" aria-labelledby="schedule-title">
             <SectionHeading icon={Clock3} title="Jadwal Rilis Minggu Ini" description="Pilih hari untuk melihat anime yang tayang" />
             <div className="schedule-days" aria-label="Hari jadwal rilis">
               {DAY_NAMES_EN.map((day, index) => (
@@ -201,58 +286,90 @@ export default function HomePageClient({ initialData, initialError = null }: {
             <div className="schedule-list">
               {activeDayList.map((anime) => (
                 <Link key={anime.animeId} href={`/anime/${cleanSlug(anime.href)}`} prefetch={false} className="schedule-item">
-                  <span className="schedule-item__poster"><Image src={anime.poster} alt="" fill sizes="56px" className="object-cover" /></span>
-                  <span><strong>{anime.title}</strong><small>{anime.estimation || anime.type}</small></span>
-                  <ChevronRight size={16} />
+                  <span className="schedule-item__poster">
+                    <Image src={anime.poster} alt={anime.title} fill sizes="48px" className="object-cover" loading="lazy" />
+                  </span>
+                  <span>
+                    <strong>{anime.title}</strong>
+                    <small>{anime.estimation || anime.type}</small>
+                  </span>
+                  <ChevronRight size={15} />
                 </Link>
               ))}
               {!activeDayList.length && !loading && <p className="schedule-empty">Tidak ada jadwal pada hari ini.</p>}
             </div>
           </section>
 
-          <section className="catalog-panel" aria-labelledby="ongoing-title">
+          {/* Ongoing */}
+          <section className="home-section catalog-panel" aria-labelledby="ongoing-title">
             <SectionHeading icon={Flame} title="Sedang Tayang" description="Anime yang masih berjalan" href="/popular" />
-            <div className="catalog-panel__grid">
-              {data?.ongoingData.animeList.slice(0, 8).map((anime) => (
-                <AnimeCard key={anime.animeId} compact source="samehadaku" title={anime.title} poster={anime.poster} href={`/anime/${cleanSlug(anime.href)}`} score={scoreValue(anime.score)} status={anime.status} />
-              ))}
-              {loading && Array.from({ length: 4 }).map((_, index) => (
-                <div key={index} className="skeleton" style={{ aspectRatio: "2 / 3", borderRadius: 10 }} aria-hidden="true" />
-              ))}
+            <div className="anime-grid">
+              {loading ? (
+                Array.from({ length: 10 }).map((_, i) => <div key={i} className="skeleton compact-skeleton" />)
+              ) : data?.ongoingData.animeList.length ? (
+                data.ongoingData.animeList.slice(0, 12).map((anime) => <CompactCard key={anime.animeId} anime={anime} />)
+              ) : (
+                <p className="home-empty">Tidak ada anime sedang tayang.</p>
+              )}
             </div>
           </section>
 
-          <section className="catalog-panel" aria-labelledby="movie-title">
-            <SectionHeading icon={Play} title="Film Anime" description="Judul layar lebar" />
-            <div className="catalog-panel__grid">
-              {data?.homeData.movie.animeList.slice(0, 4).map((anime) => (
-                <AnimeCard key={anime.animeId} compact source="samehadaku" title={anime.title} poster={anime.poster} href={`/anime/${cleanSlug(anime.href)}`} subText="Movie" />
-              ))}
+        </main>
+
+        {/* Sidebar */}
+        <aside className="home-sidebar" aria-label="Sidebar homepage">
+          {/* Recently Added */}
+          <section className="home-section" aria-labelledby="recent-title">
+            <SectionHeading icon={Clock3} title="Baru Ditambahkan" description="Anime baru di database" />
+            <div className="anime-grid compact-grid">
+              {loading ? (
+                Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton compact-skeleton" />)
+              ) : recentlyAdded.length ? (
+                recentlyAdded.map((anime) => <CompactCard key={anime.animeId} anime={anime} />)
+              ) : (
+                <p className="home-empty">Tidak ada data baru.</p>
+              )}
             </div>
           </section>
-        </div>
 
-        {/* ── Sidebar: top populer ── */}
-        <aside className="popular-box" aria-labelledby="popular-title">
-          <SectionHeading icon={Flame} title="Top Populer" href="/popular" linkLabel="Detail Anime" />
-          <div className="ranked-list">
-            {data?.popularData.slice(0, 7).map((anime, index) => (
-              <Link key={anime.animeId} href={`/anime/${cleanSlug(anime.href)}`} prefetch={false} className="ranked-card">
-                <span className="ranked-card__rank">{index + 1}</span>
-                <span className="ranked-card__poster"><Image src={anime.poster} alt="" fill sizes="54px" className="object-cover" /></span>
-                <span className="ranked-card__copy">
-                  <strong>{anime.title}</strong>
-                  <span>
-                    {anime.type}
-                    {anime.score && scoreValue(anime.score) !== "0" ? <> <Star size={11} fill="currentColor" /> {scoreValue(anime.score)}</> : null}
+          {/* Completed */}
+          <section className="home-section" aria-labelledby="completed-title">
+            <SectionHeading icon={Play} title="Sudah Tamat" description="Anime yang telah selesai" />
+            <div className="anime-grid compact-grid">
+              {loading ? (
+                Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton compact-skeleton" />)
+              ) : completed.length ? (
+                completed.map((anime) => <CompactCard key={anime.animeId} anime={anime} />)
+              ) : (
+                <p className="home-empty">Tidak ada data tamat.</p>
+              )}
+            </div>
+          </section>
+
+          {/* Top Populer (existing sidebar kept) */}
+          <section className="home-section" aria-labelledby="popular-title">
+            <SectionHeading icon={Flame} title="Top Populer" href="/popular" linkLabel="Detail Anime" />
+            <div className="ranked-list">
+              {data?.popularData.slice(0, 7).map((anime, index) => (
+                <Link key={anime.animeId} href={`/anime/${cleanSlug(anime.href)}`} prefetch={false} className="ranked-card">
+                  <span className="ranked-card__rank">{index + 1}</span>
+                  <span className="ranked-card__poster">
+                    <Image src={anime.poster} alt={anime.title} fill sizes="54px" className="object-cover" loading="lazy" />
                   </span>
-                </span>
-              </Link>
-            ))}
-            {loading && Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className="skeleton" style={{ height: 66, borderRadius: 10 }} aria-hidden="true" />
-            ))}
-          </div>
+                  <span className="ranked-card__copy">
+                    <strong>{anime.title}</strong>
+                    <span>
+                      {anime.type}
+                      {anime.score && scoreValue(anime.score) !== "0" && scoreValue(anime.score) !== "?" ? <> <Star size={11} fill="currentColor" /> {scoreValue(anime.score)}</> : null}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+              {loading && Array.from({ length: 5 }).map((_, index) => (
+                <div key={index} className="skeleton" style={{ height: 66, borderRadius: 8 }} aria-hidden="true" />
+              ))}
+            </div>
+          </section>
         </aside>
       </div>
     </div>

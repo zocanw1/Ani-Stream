@@ -8,7 +8,7 @@ type DockItem = { href: string; label: string; icon: typeof Home; exact?: boolea
 
 const defaultItems: DockItem[] = [
   { href: "/", label: "Home", icon: Home, exact: true },
-  { href: "/popular", label: "Populer", icon: Flame },
+  { href: "/popular", label: "Ongoing", icon: Flame },
   { href: "/search", label: "Cari", icon: Search },
   { href: "/batch", label: "Batch", icon: Layers3 },
   { href: "/history", label: "History", icon: Clock3 },

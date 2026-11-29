@@ -60,9 +60,14 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <Brand />
-        <p>Powered by Sanka Vollerei API. Dibuat untuk tujuan edukasi.</p>
-        <span>&copy; {new Date().getFullYear()} AniStream</span>
+        <Brand compact />
+        <nav className="site-footer__nav" aria-label="Navigasi footer">
+          <Link href="/" prefetch={false}>Beranda</Link>
+          <Link href="/popular" prefetch={false}>Ongoing</Link>
+          <Link href="/otakudesu/completed" prefetch={false}>Tamat</Link>
+          <Link href="/otakudesu/schedule" prefetch={false}>Jadwal</Link>
+        </nav>
+        <p>&copy; {new Date().getFullYear()} AniStream. Untuk tujuan edukasi.</p>
       </div>
     </footer>
   );

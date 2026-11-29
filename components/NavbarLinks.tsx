@@ -8,6 +8,7 @@ type NavItem = { href: string; label: string; exact?: boolean };
 export default function NavbarLinks({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const isOtakudesu = pathname.startsWith("/otakudesu");
+
   const items: NavItem[] = isOtakudesu
     ? [
         { href: "/otakudesu", label: "Home", exact: true },
@@ -19,12 +20,15 @@ export default function NavbarLinks({ className = "" }: { className?: string }) 
       ]
     : [
         { href: "/", label: "Home", exact: true },
-        { href: "/popular", label: "Populer" },
-        { href: "/batch", label: "Batch" },
+        { href: "/popular", label: "Ongoing" },
+        { href: "/otakudesu/completed", label: "Tamat" },
+        { href: "/otakudesu/schedule", label: "Jadwal" },
+        { href: "/otakudesu/genres", label: "Genre" },
+        { href: "/otakudesu/anime/unlimited", label: "Semua" },
       ];
 
   return (
-    <div className={`nav-links ${className}`}>
+    <div className={`nav-links ${className}`} role="navigation" aria-label="Navigasi utama">
       {items.map((item) => {
         const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
         return (
