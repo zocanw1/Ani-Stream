@@ -1645,6 +1645,24 @@ img {
   background: #000;
 }
 
+/*
+ * When the browser refuses orientation.lock (iOS Safari, some Android
+ * WebViews) the player is rotated with CSS so the video still fills the
+ * screen in landscape while the phone is held portrait.
+ */
+@media screen and (orientation: portrait) {
+  .mobile-video-player--fallback {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+}
+
 body.mobile-video-fullscreen-open {
   overflow: hidden;
 }
@@ -1661,6 +1679,33 @@ body.mobile-video-fullscreen-open {
   right: 12px;
   bottom: 12px;
   z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  background: rgba(16, 18, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-video-player__lock:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.mobile-video-player__lock.is-locked {
+  color: #fff;
+}
+
+.mobile-video-player__fullscreen {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ---------- Responsive ---------- */
