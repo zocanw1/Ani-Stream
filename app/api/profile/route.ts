@@ -4,6 +4,9 @@ import { starStellaFetch, hasStarStella, starStellaUpload } from "@/lib/star-ste
 
 export const runtime = "nodejs";
 
+// Akun pemilik/admin (stabil berdasarkan user id).
+const ADMIN_USER_IDS = new Set(["559187f2-13f0-460d-9db7-c78de2b29571"]);
+
 export async function GET() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ user: null }, { status: 401 });
@@ -26,6 +29,7 @@ export async function GET() {
       email: user.email,
       google_sub: user.google_sub ?? null,
       ...prof,
+      role: ADMIN_USER_IDS.has(user.id) ? "admin" : "user",
     },
     degraded: !hasStarStella() || !data,
   });

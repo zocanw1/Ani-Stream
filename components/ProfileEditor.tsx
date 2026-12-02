@@ -13,6 +13,7 @@ type Profile = {
   level?: number;
   anime_count?: number;
   google_sub?: string | null;
+  role?: string | null;
 };
 
 export default function ProfileEditor() {
@@ -110,7 +111,14 @@ export default function ProfileEditor() {
           )}
         </div>
         <div className="pb-2">
-          <p className="text-lg font-black">{profile?.display_name || profile?.username || "AniStream User"}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-lg font-black">{profile?.display_name || profile?.username || "AniStream User"}</p>
+            {profile?.role === "admin" && (
+              <span className="inline-flex items-center rounded-full bg-red-500/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-red-300">
+                Admin
+              </span>
+            )}
+          </div>
           <p className="text-xs font-bold text-neutral-400">@{profile?.username || "username"}</p>
           <p className="mt-1 text-xs font-bold text-neutral-500">
             Level {profile?.level ?? 1} · {profile?.anime_count ?? 0} anime selesai
