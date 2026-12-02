@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Maximize2, Minimize2, Unlock } from "lucide-react";
+import { Lock, Maximize2, Minimize2, RotateCcw, RotateCw, Unlock } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import {
   normalizePlayerProgress,
@@ -37,6 +37,10 @@ export default function MobileFullscreenPlayer({
 }: MobileFullscreenPlayerProps) {
   const playerRef = useRef<FullscreenElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const positionRef = useRef<{ watched: number; duration: number | null }>({
+    watched: 0,
+    duration: null,
+  });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [usesFallback, setUsesFallback] = useState(false);
   const [isInteractionLocked, setIsInteractionLocked] = useState(false);
@@ -84,12 +88,19 @@ export default function MobileFullscreenPlayer({
       return;
     }
 
+    positionRef.current = { watched: 0, duration: null };
+
     const handlePlayerMessage = (event: MessageEvent) => {
       if (iframeRef.current?.contentWindow !== event.source) return;
       if (event.origin !== playerOrigin) return;
 
       const progress = normalizePlayerProgress(event.data);
       if (!progress) return;
+
+      positionRef.current = {
+        watched: progress.watchedSeconds,
+        duration: progress.durationSeconds,
+      };
 
       window.dispatchEvent(
         new CustomEvent<PlayerProgressEventDetail>(PLAYER_PROGRESS_EVENT, {
@@ -155,6 +166,42 @@ export default function MobileFullscreenPlayer({
     void (isFullscreen ? exitFullscreen() : enterFullscreen());
   };
 
+  const seekTo = (targetSeconds: number) => {
+    const iframe = iframeRef.current;
+    if (!iframe?.contentWindow) return;
+
+    let playerOrigin = "";
+    try {
+      playerOrigin = new URL(src).origin;
+    } catch {
+      return;
+    }
+
+    const { duration } = positionRef.current;
+    let target = Math.max(0, targetSeconds);
+    if (duration !== null && target > duration) target = duration;
+
+    positionRef.current = { ...positionRef.current, watched: target };
+
+    // The provider player lives on a cross-origin iframe, so the only safe
+    // way to seek is postMessage. Different players expect different shapes,
+    // so send a few common variants; harmless ones are ignored.
+    const payload = {
+      type: "seek",
+      action: "seek",
+      targetTime: target,
+      currentTime: target,
+      time: target,
+      value: target,
+    };
+    iframe.contentWindow.postMessage(payload, playerOrigin);
+    iframe.contentWindow.postMessage({ data: payload }, playerOrigin);
+  };
+
+  const skipBy = (deltaSeconds: number) => {
+    seekTo(positionRef.current.watched + deltaSeconds);
+  };
+
   return (
     <div
       ref={playerRef}
@@ -180,6 +227,46 @@ export default function MobileFullscreenPlayer({
           aria-hidden="true"
           onContextMenu={(event) => event.preventDefault()}
         />
+      )}
+      {!isInteractionLocked && (
+        <div className="mobile-video-player__skip">
+          <button
+            type="button"
+            className="mobile-video-player__skip-button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              skipBy(-5);
+            }}
+            onDoubleClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            }}
+            aria-label="Mundur 5 detik"
+            title="Mundur 5 detik"
+          >
+            <RotateCcw aria-hidden="true" />
+            <span className="mobile-video-player__skip-amount">5</span>
+          </button>
+          <button
+            type="button"
+            className="mobile-video-player__skip-button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              skipBy(10);
+            }}
+            onDoubleClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            }}
+            aria-label="Maju 10 detik"
+            title="Maju 10 detik"
+          >
+            <RotateCw aria-hidden="true" />
+            <span className="mobile-video-player__skip-amount">10</span>
+          </button>
+        </div>
       )}
       {isFullscreen && (
         <button
