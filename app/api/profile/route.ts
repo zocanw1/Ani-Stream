@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { starStellaFetch, hasStarStella, starStellaUpload } from "@/lib/star-stella";
+import { isAdminUserId } from "@/lib/admin";
 
 export const runtime = "nodejs";
-
-// Akun pemilik/admin (stabil berdasarkan user id).
-const ADMIN_USER_IDS = new Set(["559187f2-13f0-460d-9db7-c78de2b29571"]);
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -29,7 +27,7 @@ export async function GET() {
       email: user.email,
       google_sub: user.google_sub ?? null,
       ...prof,
-      role: ADMIN_USER_IDS.has(user.id) ? "admin" : "user",
+      role: isAdminUserId(user.id) ? "admin" : "user",
     },
     degraded: !hasStarStella() || !data,
   });

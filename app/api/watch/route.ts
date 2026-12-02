@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { hasDatabaseUrl } from "@/lib/db";
 import { getLastWatchHistory, recordWatchHistory, type WatchHistoryPayload } from "@/lib/watch-history";
 import { starStellaFetch } from "@/lib/star-stella";
+import { isAdminUserId } from "@/lib/admin";
 
 export const runtime = "nodejs";
 
@@ -36,22 +37,25 @@ export async function POST(request: Request) {
   }
 
   // Sinkron level & jumlah anime ke star-stella (fire-and-forget, jangan block response)
-  void (async () => {
-    try {
-      const history = await getLastWatchHistory(user.id);
-      const animeCount = history ? 1 : 0;
-      await starStellaFetch("/api/anime-profile", {
-        method: "PATCH",
-        body: JSON.stringify({
-          user_id: user.id,
-          anime_count: animeCount,
-        }),
-        timeoutMs: 3000,
-      });
-    } catch {
-      // ignore
-    }
-  })();
+  // Khusus admin: anime_count dibekukan (tidak nambah, tidak berkurang).
+  if (!isAdminUserId(user.id)) {
+    void (async () => {
+      try {
+        const history = await getLastWatchHistory(user.id);
+        const animeCount = history ? 1 : 0;
+        await starStellaFetch("/api/anime-profile", {
+          method: "PATCH",
+          body: JSON.stringify({
+            user_id: user.id,
+            anime_count: animeCount,
+          }),
+          timeoutMs: 3000,
+        });
+      } catch {
+        // ignore
+      }
+    })();
+  }
 
   return NextResponse.json({ ok: true });
 }
